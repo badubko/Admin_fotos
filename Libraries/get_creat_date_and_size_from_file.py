@@ -1,0 +1,74 @@
+#! /usr/bin/python3.12
+import shutil
+import os
+import re
+import subprocess
+
+def get_date_from_file(full_path_name, file_name):
+    # Define patterns for date formats
+    date_patterns = [
+        r'(\d{4})[\-_]?(\d{2})[\-_]?(\d{2})',  # YYYY-MM-DD, YYYY_MM_DD, YYYYMMDD
+    ]
+
+    # Search for date patterns in the file name
+    for pattern in date_patterns:
+        match = re.search(pattern, file_name)
+        if match:
+            year, month, day = match.groups()
+            reject_file=False
+            return f"{year}-{month.zfill(2)}-{day.zfill(2)}", reject_file
+
+    # Try getting creation date using exiftool
+    reject_file=False
+    try:
+        creation_date = subprocess.check_output(
+            ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$DateTimeOriginal', full_path_name]
+        ).decode().strip()
+        if creation_date:
+            return creation_date, reject_file
+    except subprocess.CalledProcessError:
+        reject_file='True'
+
+    # Try getting modify date using exiftool
+    try:
+        creation_date = subprocess.check_output(
+            ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$FileModifyDate', full_path_name]
+        ).decode().strip()
+        if creation_date:
+            return creation_date, reject_file
+    except subprocess.CalledProcessError:
+         reject_file='True'
+
+    # If both exiftool commands fail, return 
+    creation_date = '1000-01-01'
+    return creation_date, reject_file
+#---------------------------------------------------------------------------------------------------------------    
+def get_file_size(full_path_name):
+    # Check if the file exists
+    if os.path.exists(full_path_name):
+        # Get the file size in bytes
+       file_size = os.path.getsize(full_path_name)
+       return file_size
+    else:
+        print ( full_path_name)
+        print("Someting got wrong here: File does not exist.")
+        quit ()
+#---------------------------------------------------------------------------------------------------        
+# Here comes the main... only to test this functions
+#---------------------------------------------------------------------------------------------------------------
+if __name__ == '__main__':
+    import sys
+
+
+    if len(sys.argv) < 2:
+        print ("Provide a full path to an image as an argument")
+        quit()
+    full_path_name=sys.argv[1]
+    file_name=os.path.basename( full_path_name)
+    
+    creation_date, reject= get_date_from_file(full_path_name, file_name)
+    file_size=get_file_size(full_path_name)
+    
+    print('Test')
+    print (creation_date, file_size)
+    

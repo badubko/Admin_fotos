@@ -1,0 +1,140 @@
+#! /usr/bin/python3.12
+
+# -*- coding: utf-8 -*-
+#
+#  add_to_ignore_files_V1.0.py
+#  
+#  Copyright 2024 Basilio Dubko <badubko@gmail.com>
+#  
+#  This program is free software; you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation; either version 2 of the License, or
+#  (at your option) any later version.
+#  
+#  This program is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU General Public License for more details.
+#  
+#  You should have received a copy of the GNU General Public License
+#  along with this program; if not, write to the Free Software
+#  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+#  MA 02110-1301, USA.
+#  
+#---------------------------------------------------------------------------------------------------------------
+#---------------------------------------------------------------------------------------------------------------
+# Version 1_0 Shows the lines that will be written to ignore_files register
+#---------------------------------------------------------------------------------------------------------------
+import shutil
+import os
+import re
+import sys
+
+
+#---------------------------------------------------------------------------------------------------------------
+def quit_if_empty(directory='dummy'):
+    
+    if not os.listdir(directory):
+            print (  'This directory is empty:', '\n', directory )
+            quit()
+    return    
+#---------------------------------------------------------------------------------------------------------------
+def check_if_dir_exists(directory='dummy'):
+ 
+    if not os.path.exists(directory):
+        print (  'This directory doesn\'t exist:', '\n', directory )
+        quit ()
+    return
+        
+#---------------------------------------------------------------------------------------------------------------   
+def list_files(start_path='.'):
+    file_list = []
+    if not os.listdir(start_path):
+            print( start_path, ":  This directory exists but is empty. Returning a dummy place holder")
+            file_list = ['/dummy_dir/dummy_place_holder.dum']
+            return file_list
+
+
+    for root, dirs, files in os.walk(start_path):
+        for file in files:
+            file_list.append(os.path.join(root, file))
+    return file_list
+#---------------------------------------------------------------------------------------------------------------   
+def insert_into_dictionary(full_path_list):
+# Insert files into dictionary
+    full_path_dict=dict()
+
+    for full_path_name in ( full_path_list ):
+        file_name=os.path.basename(full_path_name)
+         
+        counter=0
+        while file_name+';'+str(counter) in  full_path_dict:
+            counter +=1
+    
+        full_path_dict[file_name+';'+str(counter)] = full_path_name
+
+    return full_path_dict
+
+#---------------------------------------------------------------------------------------------------------------
+def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name):
+# First: search for this file in the dictionary. Could be either the central repository or the temp_structure
+        local_counter=0
+        local_key=sd_file_name+';'+str(local_counter)
+        # found_in_repo=False
+        if local_key in  full_path_dict:
+           
+            # Explore all ocurrences in repo
+            while local_key in  full_path_dict:
+               
+                   # The followind line is superfluous, but this variable is used below, 
+                   # It's done to avoid confusion or maybe adding more if it...        
+                   # Could be changed to repo_file_name=sd_file_name or by using sd_file_name instead.
+                   
+                                    
+                  repo_file_name=os.path.basename(full_path_dict[local_key])
+                  
+                  # Get repo_file_creat_date  and repo_file_size for later use...
+                  repo_file_creat_date, reject_file= get_date_from_file(full_path_dict[local_key], repo_file_name)
+                  repo_file_size=get_file_size(full_path_dict[local_key])
+                  
+                  # print (full_path_dict[local_key] , repo_file_creat_date,repo_file_size) 
+                  # print (sd_full_path_name, sd_file_creat_date, sd_file_size )
+                  if sd_file_creat_date == repo_file_creat_date and sd_file_size == repo_file_size:
+                      
+                      return True  #  found_in_repo=True
+                  else:
+                     local_counter+=1
+                     local_key=sd_file_name+';'+str(local_counter)
+                     continue
+            return False
+                        
+        else:
+            return   False    #  found_in_repo=False          
+#---------------------------------------------------------------------------------------------------------------
+
+def search_in_files_to_ignore( ignore_files_creat_date_dict, ignore_files_size_dict, sd_file_name ):
+        found_in_files_to_ignore=False
+        counter_ignore=0 
+        ignore_key=sd_file_name+';'+str(counter_ignore)
+        
+        if ignore_key in ignore_files_creat_date_dict:
+           
+            while ignore_key in  ignore_files_creat_date_dict:
+                # print( 'Key: ',  ignore_key, 'Size: ', ignore_files_size_dict[ignore_key] , 'SD_size: ' , sd_file_size)
+                # print( 'Key: ',  ignore_key, 'CrD:x', ignore_files_creat_date_dict[ignore_key] , 'xSD_CrD:x' , sd_file_creat_date,'x')
+                if sd_file_creat_date == ignore_files_creat_date_dict[ignore_key] and sd_file_size == ignore_files_size_dict[ignore_key]:
+                    # found_in_files_to_ignore=True
+                    
+                    # print ( "Found in ignore:", found_in_files_to_ignore, sd_file_name, ignore_files_size_dict[ignore_key])
+                    return True  # found_in_files_to_ignore= True
+                else:
+                    counter_ignore+=1
+                    ignore_key=sd_file_name+';'+str(counter_ignore)
+                    continue
+            return False   # Searched all ocurrences of this file name but found no match
+                                      # found_in_files_to_ignore= False
+        else:
+            return False    # No such file name is present in the files_to_ignore listing
+                                       # found_in_files_to_ignore= False
+    
+#---------------------------------------------------------------------------------------------------------------
