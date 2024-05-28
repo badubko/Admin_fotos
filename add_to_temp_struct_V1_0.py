@@ -127,8 +127,8 @@ def copy_to_temp_struct(source_path, target_dir_date ):
 
 
         # Copy the file
-        # shutil.copy2(source_path, target_path)
-        shutil.move(source_path, target_path)
+        shutil.copy2(source_path, target_path)
+       
         # print("File copied OK: ", source_path, target_path)
 
     except Exception as e:
