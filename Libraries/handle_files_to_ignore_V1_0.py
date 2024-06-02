@@ -115,7 +115,7 @@ def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_d
 
 # Format the current date and time as a string
      formatted_datetime = current_datetime.strftime("%Y-%m-%d %H:%M:%S")
-     separator='#------------------------------------------------------------------------\n'
+     separator='#-------------------------------------------------------------------------------------------------\n'
      
      line1= "# Added by:" +  sys.argv[0]+'\n'       
      line2="# On:" + formatted_datetime+'\n'    
