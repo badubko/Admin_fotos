@@ -117,12 +117,12 @@ def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_d
      formatted_datetime = current_datetime.strftime("%Y-%m-%d %H:%M:%S")
      separator='#------------------------------------------------------------------------\n'
      
-     line1= "Added by:" +  sys.argv[0]+'\n'       
-     line2="On:" + formatted_datetime+'\n'    
+     line1= "# Added by:" +  sys.argv[0]+'\n'       
+     line2="# On:" + formatted_datetime+'\n'    
             
-     line3="SD path:                " + sd_full_dir+'\n'   
-     line4="Temp struct path: " + temp_struct_path+'\n'   
-     line5="Repo full path:      "+ repo_full_path+'\n'    
+     line3="# SD path:                " + sd_full_dir+'\n'   
+     line4="# Temp struct path: " + temp_struct_path+'\n'   
+     line5="# Repo full path:      "+ repo_full_path+'\n'    
      
      try:
         with open(file_path, 'a') as file:
