@@ -96,6 +96,19 @@ def read_from_files_to_ignore(file_path):
            ignore_files_size_dict[file_name]=1111
            ignore_files_creat_date_dict[file_name]="2000-01-01"
        return ignore_files_size_dict, ignore_files_creat_date_dict
+       
+       
+#---------------------------------------------------------------------------------------------------------------
+
+def sort_lines_by_first_field(array_of_lines):
+    # Define a function to extract the first field from each line
+    def get_first_field(line):
+        return line.split(":")[0]
+
+    # Generate a sorted copy of the array based on the first field
+    sorted_array = sorted(array_of_lines, key=get_first_field)
+    return sorted_array
+       
 #---------------------------------------------------------------------------------------------------------------
 def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_dir , temp_struct_path, repo_full_path):
      """
@@ -139,7 +152,9 @@ def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_d
                 file.write("No lines were found to write to files_to_ignore...\n")
                 return None
             
-            for line in array_of_lines_to_write:
+            sorted_array_of_lines_to_write= sort_lines_by_first_field(array_of_lines_to_write)
+            
+            for line in sorted_array_of_lines_to_write:
                 file.write(line + '\n')
         
     
