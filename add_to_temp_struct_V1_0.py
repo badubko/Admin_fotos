@@ -146,7 +146,7 @@ def copy_to_temp_struct(source_path, target_dir_date ):
 #---------------------------------------------------------------------------------------------------------------
 if __name__ == '__main__':
     import sys
-print("Python version:", sys.version)
+    print("Python version:", sys.version)
     
 repo_full_path_dict=dict()                    # dictionary   file_name+';'+hom_count , full_path
 #repo_file_size_dict=dict()                     # dictionary   file_name+';'+hom_count , file_size
