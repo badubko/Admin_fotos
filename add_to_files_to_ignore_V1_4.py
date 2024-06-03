@@ -68,14 +68,12 @@ sd_full_dir, repo_full_path, temp_struct_path, files_to_ignore_path=define_dirs(
 
 #---------------------------------------------------------------------------------------------------------------
 # Print all the relevant dir and file names:
-
-print (f"{'SD path:':<17} {sd_full_dir}")
-print (f"{'Temp struct path:':<17} {temp_struct_path}")
-print (f"{'Repo full path:':<17} {repo_full_path}")
-print (f"{'Files to ignore:':<17} {files_to_ignore_path}")
-
-quit()
-
+fmt_str_1 = "{:<17} {}"
+print()
+print(fmt_str_1.format('SD path:', sd_full_dir))
+print(fmt_str_1.format('Temp struct path:', temp_struct_path))
+print(fmt_str_1.format('Repo full path:', repo_full_path))
+print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
 
 #---------------------------------------------------------------------------------------------------------------
 # Check directories
