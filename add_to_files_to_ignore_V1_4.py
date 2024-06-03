@@ -106,6 +106,8 @@ print ("Repository size is:", len(repo_full_path_dict))
 
 #---------------------------------------------------------------------------------------------------------------
 # Get file list from temporary structure
+check_if_dir_exists(temp_struct_path)
+
 temp_struct_full_path_list = list_files(temp_struct_path)
 print ("Files in Temp structure:" , len( temp_struct_full_path_list) )
 
