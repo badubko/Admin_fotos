@@ -167,17 +167,21 @@ lines_to_add_in_ignore_files=[]
 #---------------------------------------------------------------------------------------------------------------
 # Define directory names
 #---------------------------------------------------------------------------------------------------------------
+# SD directory ---------------------------------------------------------------
+# sd_full_dir='/samba/public-q/Photos/Test_New/SD_fotos_to_check'
+sd_full_dir='/samba/public-q/Photos/2024-03-28_Temp_fotos_Sur'
+# sd_full_dir='/samba/public-q/Photos/Test_New/Estr_temp_empty'
 
-sd_full_dir='/samba/public-q/Photos/Test_New/SD_fotos_to_check'
-# sd_full_dir='/samba/public-q/Photos/Test_New/empty_dir'
+# Repository path -------------------------------------------------------
+# repo_full_path = '/samba/public-q/Photos/Test_New/Repo'
+repo_full_path = '/samba/public-q/Photos/Test_New/empty_dir'
+# repo_full_path = '/samba/public-q/Photos/Dir1/2024'
 
+# Temporary structure path-------------------------------------------
+# temp_struct_path='/samba/public-q/Photos/Test_New/Estr_temp'
+temp_struct_path='/samba/public-q/Photos/2024-03-27_Nuestro_viaje_a_Patagonia'
 
-repo_full_path = '/samba/public-q/Photos/Test_New/Repo'
-# repo_full_path = '/samba/public-q/Photos/Dir1'
-
-
-temp_struct_path='/samba/public-q/Photos/Test_New/Estr_temp'
-
+# Files to ignore --------------------------------------------------------
 files_to_ignore_path = "/samba/public-q/Photos/Test_New/files_to_ignore_V1.0.csv"
 
 #---------------------------------------------------------------------------------------------------------------
@@ -200,6 +204,8 @@ check_if_dir_exists(repo_full_path)
 # Get file list from SD card
 #
 sd_full_path_list=list_files(sd_full_dir)
+print ("Files on SD dir:", len(sd_full_path_list) )
+
 # print (sd_full_path_list)
 # quit()
 #  
@@ -211,14 +217,14 @@ repo_full_path_list = list_files(repo_full_path)
 
 # Insert repo files in a dictionary
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
-print ("Repo size is:", len(repo_full_path_dict))
+print ("Repository size is:", len(repo_full_path_dict))
 # quit()
 
 #---------------------------------------------------------------------------------------------------------------
 # Get file list from temporary structure
 temp_struct_full_path_list = list_files(temp_struct_path)
-# print (temp_struct_full_path_list)
-# quit()
+print ("Files in Temp structure:" , len( temp_struct_full_path_list) )
+
 #  Insert temp struct files in a dictionary
 temp_struct_full_path_list_dict=insert_into_dictionary(temp_struct_full_path_list)
 
