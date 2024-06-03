@@ -69,10 +69,13 @@ sd_full_dir, repo_full_path, temp_struct_path, files_to_ignore_path=define_dirs(
 #---------------------------------------------------------------------------------------------------------------
 # Print all the relevant dir and file names:
 
-print ( "SD path:" , sd_full_dir)
-print ( "Temp struct path:" , temp_struct_path)
-print ( "Repo full path:     ", repo_full_path)
-print ( "Files to ignore:     ", files_to_ignore_path)
+print (f"{'SD path:':<17} {sd_full_dir}")
+print (f"{'Temp struct path:':<17} {temp_struct_path}")
+print (f"{'Repo full path:':<17} {repo_full_path}")
+print (f"{'Files to ignore:':<17} {files_to_ignore_path}")
+
+quit()
+
 
 #---------------------------------------------------------------------------------------------------------------
 # Check directories
