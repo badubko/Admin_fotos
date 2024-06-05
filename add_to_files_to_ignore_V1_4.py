@@ -137,6 +137,7 @@ no_action=0
 report=dict()
 report['found_in_ignore']=0
 report['added_to_ignore_files']=0
+report['rejected_count']=0
 
 # For each file from SD files list
 for sd_full_path_name in ( sd_full_path_list ):
@@ -153,6 +154,7 @@ for sd_full_path_name in ( sd_full_path_list ):
         # For file in sd card, get creation date as it would be needed in any case
         sd_file_creat_date, reject_file=get_date_from_file(sd_full_path_name,sd_file_name)
         if reject_file== 'True':
+            report['rejected_count']+=1
             continue
         
         sd_file_size=get_file_size(sd_full_path_name)    
