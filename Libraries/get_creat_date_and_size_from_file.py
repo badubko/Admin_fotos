@@ -3,13 +3,25 @@ import shutil
 import os
 import re
 import subprocess
+from pathlib import Path
 
 def get_date_from_file(full_path_name, file_name):
+       
     # Define patterns for date formats
     date_patterns = [
         r'(\d{4})[\-_]?(\d{2})[\-_]?(\d{2})',  # YYYY-MM-DD, YYYY_MM_DD, YYYYMMDD
     ]
-
+    
+    #Define which type of files are going to be analized with xiftool
+    allowed_extensions= ['.jpg','mov','.mp4', 'jpeg']
+    
+    extension= Path(full_path_name).suffix.lower()
+    
+    if extension not in allowed_extensions:
+        reject_file='False'
+        creation_date = '1000-01-01'
+        return creation_date, reject_file
+    
     # Search for date patterns in the file name
     for pattern in date_patterns:
         match = re.search(pattern, file_name)
@@ -59,7 +71,7 @@ def get_file_size(full_path_name):
 if __name__ == '__main__':
     import sys
 
-
+ 
     if len(sys.argv) < 2:
         print ("Provide a full path to an image as an argument")
         quit()
