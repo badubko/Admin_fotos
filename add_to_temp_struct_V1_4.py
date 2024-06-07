@@ -162,26 +162,27 @@ for sd_full_path_name in ( sd_full_path_list ):
         #---------------------------------------------------------------------------------------------------------------
         # First: search for this file in the respository
         found_in_repo=search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
-        if found_in_repo == True:
-            report['Found_in_repo']+=1
             
         #---------------------------------------------------------------------------------------------------------------
         # Second: search for this file in files_to_ignore
 
         found_in_files_to_ignore=search_in_files_to_ignore( ignore_files_creat_date_dict, ignore_files_size_dict, sd_file_name, sd_file_creat_date, sd_file_size )           
-        if found_in_files_to_ignore == True:
-            report['Found_in_ignore']+=1
+
         #---------------------------------------------------------------------------------------------------------------
-        if found_in_repo==False and found_in_files_to_ignore== False:
-       
-                   # print ('Add to temp struct ', key,  sd_file_name, sd_file_creat_date,"\n") 
-                   copy_to_temp_struct( sd_full_path_name, sd_file_creat_date)
-                   report['Added_to_temp_struct']+=1       
-        # else:
-                   # if found_in_repo== True:
-                      # print ('In repo: ', found_in_repo, 'In ignore: ', found_in_files_to_ignore, key , repo_full_path_dict[key] ,sd_file_name, "\n")  
-                   # if    found_in_files_to_ignore == True:
-                      # print ('In repo: ', found_in_repo, 'In ignore: ', found_in_files_to_ignore, key , sd_file_name, "\n")  
- 
+
+        match (found_in_repo, found_in_files_to_ignore):
+            case [False,False]:                   
+                copy_to_temp_struct( sd_full_path_name, sd_file_creat_date)
+                report['Added_to_temp_struct']+=1       
+            case [True,False]: 
+                report['Found_in_repo']+=1
+            case [False,True]: 
+                report['Found_in_ignore']+=1 
+             
+            case _:
+               # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
+               pass
+        
+        continue  # Not needed but kind of nice for closing the for loop... 
         
 report_on_photos(report) 
