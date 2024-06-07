@@ -117,21 +117,6 @@ report['Files in repo']=len(repo_full_path_list)
 
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
 
-# for full_path_name in ( repo_full_path_list ):
-    # file_name=os.path.basename(full_path_name)
-    # # print (full_path_name, file_name)
-     
-    # counter=0
-    # while file_name+';'+str(counter) in  repo_full_path_dict:
-        # counter +=1
-    
-    # repo_full_path_dict[file_name+';'+str(counter)] = full_path_name
-
-  
-# for fname, path in  repo_full_path_dict.items():
-	# print (path, fname )
-
-# print ( "\n" )
 #---------------------------------------------------------------------------------------------------------------
 # Get the list of files that are to be ignored
 # from the files_to_ignore.csv files
