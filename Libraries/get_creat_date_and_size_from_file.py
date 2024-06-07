@@ -82,5 +82,5 @@ if __name__ == '__main__':
     file_size=get_file_size(full_path_name)
     
     print('Test')
-    print (creation_date, file_size)
+    print (full_path_name,creation_date, file_size,reject)
     
