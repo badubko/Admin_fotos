@@ -40,6 +40,17 @@ def quit_if_empty(directory='dummy'):
             print (  'This directory is empty:', '\n', directory )
             quit()
     return    
+#---------------------------------------------------------------------------------------------------
+def quit_if_dir_not_empty(directory):
+    
+    if not os.path.exists(directory):
+        print (  'This directory doesn\'t exist:', '\n', directory )
+        quit()
+    else:
+        if os.listdir(directory):
+            print (  'This directory should be empty but it isn\'t:', '\n', directory )
+            quit()
+    return
 #---------------------------------------------------------------------------------------------------------------
 def check_if_dir_exists(directory='dummy'):
  
