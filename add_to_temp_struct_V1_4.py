@@ -78,6 +78,7 @@ report=dict()
 report['Found_in_ignore']=0
 report['Found_in_repo']=0
 report['Added_to_temp_struct']=0     
+report['Rejected_count']=0
 
 # This should be checked if exists, its writable and empty
 #---------------------------------------------------------------------------------------------------------------
@@ -109,7 +110,7 @@ quit_if_dir_not_empty(temp_struct_path)
 
 repo_full_path_list = list_files(repo_full_path)
 
-report['Files in repo']=len(repo_full_path_list)  
+report['Files_in_repo']=len(repo_full_path_list)  
 
 # Now insert the repository files in a dictionary using "file_name;N" as the key
 # where N is a consecutive numbrer starting from 0 and increasing as homonimous 
@@ -124,27 +125,24 @@ repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
 
 ignore_files_size_dict, ignore_files_creat_date_dict =  read_from_files_to_ignore(files_to_ignore_path)
 
-# print ( ignore_files_size_dict)
-# print  (ignore_files_creat_date_dict)
-
-# quit()
-
-
 #---------------------------------------------------------------------------------------------------------------
 
 # Now get the list of files from the SD card to check against the repository
 
 sd_full_path_list=list_files(sd_full_dir)
-report['Files on SD dir']=len(sd_full_path_list)
+report['Files_on_SD_dir']=len(sd_full_path_list)
 
 #---------------------------------------------------------------------------------------------------------------
 
 for sd_full_path_name in ( sd_full_path_list ):
         found_in_repo=False
-        counter=0
+        found_in_temp_struct=False
+        found_in_files_to_ignore=False
+
+#        counter=0
         sd_file_name=os.path.basename( sd_full_path_name)
      
-        key=sd_file_name+';'+str(counter)
+#        key=sd_file_name+';'+str(counter)
         # print ( sd_file_name , key)
         # For file in sd card, get creation date as it would be needed in any case
         sd_file_creat_date, reject_file=get_date_from_file(sd_full_path_name,sd_file_name)
@@ -152,6 +150,7 @@ for sd_full_path_name in ( sd_full_path_list ):
         # print ('in 1: ', sd_full_path_name , sd_file_creat_date, reject_file,"\n")   
         
         if reject_file== 'True':
+            report['Rejected_count']+=1
             continue
         
         # For file in sd card, get file size, and if zero  skip the file
@@ -162,56 +161,16 @@ for sd_full_path_name in ( sd_full_path_list ):
             continue
         #---------------------------------------------------------------------------------------------------------------
         # First: search for this file in the respository
-        
-        if key in  repo_full_path_dict:
-           
-            # Explore all ocurrences in repo
-            while key in  repo_full_path_dict:
-               
-                   # The followind line is superfluous, but this variable is used below, 
-                   # It's done to avoid confusion or maybe adding more if it...        
-                   # Could be changed to repo_file_name=sd_file_name or by using sd_file_name instead.
-                   
-                                    
-                  repo_file_name=os.path.basename(repo_full_path_dict[key])
-                  
-                  # Save repo_file_creat_date  and repo_file_size_dict for later use...
-                  repo_file_creat_date_dict, reject_file= get_date_from_file(repo_full_path_dict[key], repo_file_name)
-                  repo_file_size_dict=get_file_size(repo_full_path_dict[key])
-                  
-                  # print (repo_full_path_dict[key] , repo_file_creat_date,repo_file_size) 
-                  
-                  if sd_file_creat_date == repo_file_creat_date_dict and sd_file_size == repo_file_size_dict:
-                      found_in_repo=True
-                      report['Found_in_repo']+=1
-                      break
-                  else:
-                      counter+=1
-                      key=sd_file_name+';'+str(counter)
-                      continue
+        found_in_repo=search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
+        if found_in_repo == True:
+            report['Found_in_repo']+=1
+            
         #---------------------------------------------------------------------------------------------------------------
         # Second: search for this file in files_to_ignore
-        
-        found_in_files_to_ignore=False
-        counter_ignore=0 
-        key=sd_file_name+';'+str(counter_ignore) 
-        
-        if key in ignore_files_creat_date_dict:
-           
-            while key in  ignore_files_creat_date_dict:
-                # print( 'Key: ',  key, 'Size: ', ignore_files_size_dict[key] , 'SD_size: ' , sd_file_size)
-                # print( 'Key: ',  key, 'CrD:x', ignore_files_creat_date_dict[key] , 'xSD_CrD:x' , sd_file_creat_date,'x')
-                if sd_file_creat_date == ignore_files_creat_date_dict[key] and sd_file_size == ignore_files_size_dict[key]:
-                    found_in_files_to_ignore=True
-                    report['Found_in_ignore']+=1
-                    # print( 'Found in ignore: ' , key )
-                    break
-                else:
-                    counter_ignore+=1
-                    key=sd_file_name+';'+str(counter_ignore)
-                    continue
-                    
-       
+
+        found_in_files_to_ignore=search_in_files_to_ignore( ignore_files_creat_date_dict, ignore_files_size_dict, sd_file_name, sd_file_creat_date, sd_file_size )           
+        if found_in_files_to_ignore == True:
+            report['Found_in_ignore']+=1
         #---------------------------------------------------------------------------------------------------------------
         if found_in_repo==False and found_in_files_to_ignore== False:
        
