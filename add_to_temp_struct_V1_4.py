@@ -110,13 +110,13 @@ quit_if_empty(sd_full_dir)
 # Get the list of files from the SD card to check against the repository
 
 sd_full_path_list=list_files(sd_full_dir)
-report['Files_on_SD_dir']=len(sd_full_path_list)
+report['Tot_files_on_SD_dir']=len(sd_full_path_list)
 
 #---------------------------------------------------------------------------------------------------------------
 
 repo_full_path_list = list_files(repo_full_path)
 
-report['Files_in_repo']=len(repo_full_path_list)  
+report['Tot_files_in_repo']=len(repo_full_path_list)  
 
 # Now insert the repository files in a dictionary using "file_name;N" as the key
 # where N is a consecutive numbrer starting from 0 and increasing as homonimous 

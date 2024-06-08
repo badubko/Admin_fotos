@@ -90,7 +90,7 @@ check_if_dir_exists(repo_full_path)
 # Get file list from SD card
 #
 sd_full_path_list=list_files(sd_full_dir)
-report['Files_on_SD_dir']=len(sd_full_path_list)
+report['Tot_files_on_SD_dir']=len(sd_full_path_list)
 
 
 # print (sd_full_path_list)
@@ -101,7 +101,7 @@ report['Files_on_SD_dir']=len(sd_full_path_list)
 #
 repo_full_path_list = list_files(repo_full_path)
 # print (repo_full_path_list)
-report['Files_in_repo']=len(repo_full_path_list) 
+report['Tot_files_in_repo']=len(repo_full_path_list) 
 
 # Insert repo files in a dictionary
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
@@ -141,6 +141,8 @@ no_action=0
 report['Found_in_ignore']=0
 report['Added_to_ignore_files']=0
 report['Rejected_count']=0
+report['Found_in_Repo']=0
+report['Found_in_temp_struct']=0
 
 # For each file from SD files list
 for sd_full_path_name in ( sd_full_path_list ):
@@ -183,15 +185,23 @@ for sd_full_path_name in ( sd_full_path_list ):
                line_to_add=sd_file_name+ ':'+ str(sd_file_size) +':'+ sd_file_creat_date
                lines_to_add_in_ignore_files.append(line_to_add)
 
+            case (True, False, False):
+               report['Found_in_Repo']+=1
+            
+            case (True, False, False):
+               report['Found_in_temp_struct']+=1
+               
             case (False, False, True):
                report['Found_in_ignore']+=1
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
                # print("---->In Ignore:", sd_file_name)
-    
+                
+
+            
             case _:
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
                pass
-        
+
         continue  # Not needed but kind of nice for closing the for loop...
         
         # case ( False , True , False )
