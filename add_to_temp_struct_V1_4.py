@@ -100,13 +100,19 @@ print(fmt_str_1.format('Repo full path:', repo_full_path))
 print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
 
 #---------------------------------------------------------------------------------------------------------------
-
-
-# This funct will quit if directory is not empty  
+# This funct will quit if temporary structure dir is not empty  
 quit_if_dir_not_empty(temp_struct_path)
 
 #---------------------------------------------------------------------------------------------------------------
-# This will select  files with size >0 and add them to the repository
+# If SD dir is empty, nothing to do here...
+quit_if_empty(sd_full_dir)
+
+# Get the list of files from the SD card to check against the repository
+
+sd_full_path_list=list_files(sd_full_dir)
+report['Files_on_SD_dir']=len(sd_full_path_list)
+
+#---------------------------------------------------------------------------------------------------------------
 
 repo_full_path_list = list_files(repo_full_path)
 
@@ -124,13 +130,6 @@ repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
 #---------------------------------------------------------------------------------------------------------------
 
 ignore_files_size_dict, ignore_files_creat_date_dict =  read_from_files_to_ignore(files_to_ignore_path)
-
-#---------------------------------------------------------------------------------------------------------------
-
-# Now get the list of files from the SD card to check against the repository
-
-sd_full_path_list=list_files(sd_full_dir)
-report['Files_on_SD_dir']=len(sd_full_path_list)
 
 #---------------------------------------------------------------------------------------------------------------
 
