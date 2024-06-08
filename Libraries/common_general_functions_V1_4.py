@@ -37,7 +37,7 @@ from Libraries.get_creat_date_and_size_from_file import get_date_from_file , get
 def quit_if_empty(directory='dummy'):
     
     if not os.listdir(directory):
-            print (  'This directory is empty:', '\n', directory )
+            print (  'This directory is empty and it shouldn\'t:', '\n', directory )
             quit()
     return    
 #---------------------------------------------------------------------------------------------------
