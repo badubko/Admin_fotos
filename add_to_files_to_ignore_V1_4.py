@@ -60,6 +60,7 @@ temp_struct_full_path_list_dict=dict()
 
 lines_to_add_in_ignore_files=[]
 
+report=dict()
 #---------------------------------------------------------------------------------------------------------------
 # Get the directory names and files_to_ignore_path
 #---------------------------------------------------------------------------------------------------------------
@@ -69,6 +70,7 @@ sd_full_dir, repo_full_path, temp_struct_path, files_to_ignore_path=define_dirs(
 #---------------------------------------------------------------------------------------------------------------
 # Print all the relevant dir and file names:
 fmt_str_1 = "{:<17} {}"
+fmt_str_2 = "{:<25} {}"
 print()
 print(fmt_str_1.format('SD path:', sd_full_dir))
 print(fmt_str_1.format('Temp struct path:', temp_struct_path))
@@ -88,7 +90,8 @@ check_if_dir_exists(repo_full_path)
 # Get file list from SD card
 #
 sd_full_path_list=list_files(sd_full_dir)
-print ("Files on SD dir:", len(sd_full_path_list) )
+report['Files_on_SD_dir']=len(sd_full_path_list)
+
 
 # print (sd_full_path_list)
 # quit()
@@ -98,10 +101,11 @@ print ("Files on SD dir:", len(sd_full_path_list) )
 #
 repo_full_path_list = list_files(repo_full_path)
 # print (repo_full_path_list)
+report['Files_in_repo']=len(repo_full_path_list) 
 
 # Insert repo files in a dictionary
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
-print ("Repository size is:", len(repo_full_path_dict))
+ 
 # quit()
 
 #---------------------------------------------------------------------------------------------------------------
@@ -109,7 +113,7 @@ print ("Repository size is:", len(repo_full_path_dict))
 check_if_dir_exists(temp_struct_path)
 
 temp_struct_full_path_list = list_files(temp_struct_path)
-print ("Files in Temp structure:" , len( temp_struct_full_path_list) )
+report['Files in Temp structure:']=len(temp_struct_full_path_list) 
 
 #  Insert temp struct files in a dictionary
 temp_struct_full_path_list_dict=insert_into_dictionary(temp_struct_full_path_list)
@@ -134,10 +138,9 @@ in_temp=0
 # added_to_ignore_files=0
 no_action=0
 
-report=dict()
-report['found_in_ignore']=0
-report['added_to_ignore_files']=0
-report['rejected_count']=0
+report['Found_in_ignore']=0
+report['Added_to_ignore_files']=0
+report['Rejected_count']=0
 
 # For each file from SD files list
 for sd_full_path_name in ( sd_full_path_list ):
@@ -154,7 +157,7 @@ for sd_full_path_name in ( sd_full_path_list ):
         # For file in sd card, get creation date as it would be needed in any case
         sd_file_creat_date, reject_file=get_date_from_file(sd_full_path_name,sd_file_name)
         if reject_file== 'True':
-            report['rejected_count']+=1
+            report['Rejected_count']+=1
             continue
         
         sd_file_size=get_file_size(sd_full_path_name)    
@@ -172,18 +175,18 @@ for sd_full_path_name in ( sd_full_path_list ):
 
         match (found_in_repo, found_in_temp_struct, found_in_files_to_ignore):
             case [False,False,False]:
-               report['added_to_ignore_files']+=1
+               report['Added_to_ignore_files']+=1
                
-               print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
-               print("---->Add line to ignore:", sd_file_name, ":", sd_file_size,":", sd_file_creat_date)
+               # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
+               # print("---->Add line to ignore:", sd_file_name, ":", sd_file_size,":", sd_file_creat_date)
                
                line_to_add=sd_file_name+ ':'+ str(sd_file_size) +':'+ sd_file_creat_date
                lines_to_add_in_ignore_files.append(line_to_add)
 
             case (False, False, True):
-               report['found_in_ignore']+=1
-               print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
-               print("---->In Ignore:", sd_file_name)
+               report['Found_in_ignore']+=1
+               # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
+               # print("---->In Ignore:", sd_file_name)
     
             case _:
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
