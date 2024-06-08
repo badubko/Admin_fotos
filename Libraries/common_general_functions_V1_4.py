@@ -98,12 +98,7 @@ def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_fil
            
             # Explore all ocurrences in repo
             while local_key in  full_path_dict:
-               
-                   # The followind line is superfluous, but this variable is used below, 
-                   # It's done to avoid confusion or maybe adding more if it...        
-                   # Could be changed to repo_file_name=sd_file_name or by using sd_file_name instead.
-                   
-                                    
+                       
                   repo_file_name=os.path.basename(full_path_dict[local_key])
                   
                   # Get repo_file_creat_date  and repo_file_size for later use...
