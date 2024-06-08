@@ -13,7 +13,7 @@ def get_date_from_file(full_path_name, file_name):
     ]
     
     #Define which type of files are going to be analized with xiftool
-    allowed_extensions= ['.jpg','mov','.mp4', 'jpeg']
+    allowed_extensions= ['.jpg','mov','.mp4', 'jpeg', '3gpp']
     
     extension= Path(full_path_name).suffix.lower()
     
