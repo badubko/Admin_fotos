@@ -12,7 +12,19 @@ def get_date_from_file(full_path_name, file_name):
         r'(\d{4})[\-_]?(\d{2})[\-_]?(\d{2})',  # YYYY-MM-DD, YYYY_MM_DD, YYYYMMDD
     ]
     
+
+    
+    # Search for date patterns in the file name
+    for pattern in date_patterns:
+        match = re.search(pattern, file_name)
+        if match:
+            year, month, day = match.groups()
+            reject_file=False
+            return f"{year}-{month.zfill(2)}-{day.zfill(2)}", reject_file
+    
+    # NO date string found in name, let's see if we can get if from file
     #Define which type of files are going to be analized with xiftool
+    
     allowed_extensions= ['.jpg','mov','.mp4', 'jpeg', '3gpp']
     
     extension= Path(full_path_name).suffix.lower()
@@ -22,13 +34,7 @@ def get_date_from_file(full_path_name, file_name):
         creation_date = '1000-01-01'
         return creation_date, reject_file
     
-    # Search for date patterns in the file name
-    for pattern in date_patterns:
-        match = re.search(pattern, file_name)
-        if match:
-            year, month, day = match.groups()
-            reject_file=False
-            return f"{year}-{month.zfill(2)}-{day.zfill(2)}", reject_file
+
 
     # Try getting creation date using exiftool
     reject_file=False
