@@ -216,22 +216,6 @@ for sd_full_path_name in ( sd_full_path_list ):
 write_lines_to_files_to_ignore(files_to_ignore_path, lines_to_add_in_ignore_files, sd_full_dir, temp_struct_path, repo_full_path)
 
 
-# # Get the current date and time
-# current_datetime = datetime.now()
-
-# # Format the current date and time as a string
-# formatted_datetime = current_datetime.strftime("%Y-%m-%d %H:%M:%S")
-
-# # Print the line with the current date and time
-# print("Added by:", sys.argv[0])
-# print( "On:", formatted_datetime)
-        
-# for line in lines_to_add_in_ignore_files: 
-    # print (line)
-
-# for key, value in report.items():
-     # print ( key, value )
-
 report_on_photos(report)
 
         
