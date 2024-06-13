@@ -79,6 +79,7 @@ report['Found_in_ignore']=0
 report['Found_in_repo']=0
 report['Added_to_temp_struct']=0     
 report['Rejected_count']=0
+report['Found_in_both']=0
 
 # This should be checked if exists, its writable and empty
 #---------------------------------------------------------------------------------------------------------------
@@ -177,7 +178,9 @@ for sd_full_path_name in ( sd_full_path_list ):
                 report['Found_in_repo']+=1
             case [False,True]: 
                 report['Found_in_ignore']+=1 
-             
+            case [True,True]: 
+                report['Found_in_both']+=1 
+            
             case _:
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
                pass
