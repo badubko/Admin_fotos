@@ -1,0 +1,48 @@
+Detailed Explanation of the Lambda Function
+
+The lambda function is used to specify the sorting key for the sorted function. 
+Here's the line of code that uses the lambda function:
+
+sorted_report = sorted(report.items(), key=lambda item: report_order[item[0]])
+
+What is a Lambda Function?
+A lambda function is a small anonymous function defined with the lambda keyword. 
+It can take any number of arguments but has just one expression. The syntax is:
+
+lambda arguments: expression
+
+In the Context of the Sorted Function
+sorted() Function:
+
+The sorted() function returns a new sorted list from the items of any iterable 
+(in this case, the items of the report dictionary).
+It takes an optional key parameter, which is a function that serves as a basis for comparison.
+report.items():
+
+report.items() returns a view object that displays a list of a dictionary's 
+key-value tuple pairs, e.g., [('Tot_files_in_repo', 11), ('Tot_files_on_SD_dir', 22), ...].
+key=lambda item: report_order[item[0]]:
+
+The key parameter is set to a lambda function that extracts the sorting key from each item.
+Here, item is each key-value pair from report.items(), so item[0] is the key and item[1] is the value.
+report_order[item[0]] fetches the corresponding order value from the report_order dictionary using the key item[0].
+How the Sorting Works
+For each item (which is a tuple) in report.items(), the lambda function lambda item: report_order[item[0]] is called.
+The lambda function extracts the key from the tuple (item[0]), and then uses this key to get the order value from report_order.
+The sorted() function uses these order values to sort the tuples.
+Example Step-by-Step
+Let's consider an example item ('Tot_files_in_repo', 11):
+
+Extract the Key:
+
+item[0] is 'Tot_files_in_repo'.
+Get the Order Value:
+
+report_order['Tot_files_in_repo'] is 1.
+Sorting Key:
+
+For the item ('Tot_files_in_repo', 11), the lambda function returns 1.
+This process repeats for all items, producing a list of sorting keys like [1, 2, 3, 4, 5, 6, 7].
+
+Finally, the sorted() function uses these keys to order the items, 
+resulting in the correctly sorted list of tuples based on the values specified in report_order.
