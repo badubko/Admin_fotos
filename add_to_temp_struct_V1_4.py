@@ -8,7 +8,7 @@ import re
 import subprocess
 
 from Libraries.handle_files_to_ignore_V1_0 import   read_from_files_to_ignore, description_of_files_to_ignore
-from Libraries.reports_V1_0 import report_on_photos
+from Libraries.reports_V1_4 import report_on_photos
 from Libraries.define_dirs_V1_4 import define_dirs
 
 from Libraries.common_general_functions_V1_4 import *
@@ -75,13 +75,6 @@ repo_full_path_dict=dict()                    # dictionary   file_name+';'+hom_c
 sd_full_path_list=dict() 
 
 report=dict()
-# report['4-Found_in_ignore']=0
-# report['3-Found_in_repo']=0
-# report['6-Added_to_temp_struct']=0     
-# report['7-Rejected_count']=0
-# report['5-Found_in_both']=0
-# report['2-Tot_files_on_SD_dir']=0
-# report['1-Tot_files_in_repo']=0
 
 report['Tot_files_in_repo']=0
 report['Tot_files_on_SD_dir']=0
@@ -91,8 +84,14 @@ report['Found_in_ignore']=0
 report['Found_in_both']=0
 report['Rejected_count']=0
 
-
-
+report_order=dict()
+report_order['Tot_files_in_repo']=1
+report_order['Tot_files_on_SD_dir']=2
+report_order['Found_in_repo']=3
+report_order['Found_in_ignore']=4
+report_order['Found_in_both']=5
+report_order['Added_to_temp_struct']=6     
+report_order['Rejected_count']=7
 
 # This should be checked if exists, its writable and empty
 #---------------------------------------------------------------------------------------------------------------
@@ -200,4 +199,4 @@ for sd_full_path_name in ( sd_full_path_list ):
         
         continue  # Not needed but kind of nice for closing the for loop... 
         
-report_on_photos(report) 
+report_on_photos(report, report_order) 
