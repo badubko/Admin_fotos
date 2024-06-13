@@ -75,11 +75,24 @@ repo_full_path_dict=dict()                    # dictionary   file_name+';'+hom_c
 sd_full_path_list=dict() 
 
 report=dict()
-report['Found_in_ignore']=0
-report['Found_in_repo']=0
+# report['4-Found_in_ignore']=0
+# report['3-Found_in_repo']=0
+# report['6-Added_to_temp_struct']=0     
+# report['7-Rejected_count']=0
+# report['5-Found_in_both']=0
+# report['2-Tot_files_on_SD_dir']=0
+# report['1-Tot_files_in_repo']=0
+
+report['Tot_files_in_repo']=0
+report['Tot_files_on_SD_dir']=0
 report['Added_to_temp_struct']=0     
-report['Rejected_count']=0
+report['Found_in_repo']=0
+report['Found_in_ignore']=0
 report['Found_in_both']=0
+report['Rejected_count']=0
+
+
+
 
 # This should be checked if exists, its writable and empty
 #---------------------------------------------------------------------------------------------------------------
