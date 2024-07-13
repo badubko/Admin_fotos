@@ -1,5 +1,7 @@
 #! /bin/bash
 
+# Should be executed from this same directory
+
 if [ "$1" = "" ]
 then
       echo "No file to copy provided"
