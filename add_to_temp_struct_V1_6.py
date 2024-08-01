@@ -190,6 +190,7 @@ for sd_full_path_name in ( sd_full_path_list ):
 
         match (found_in_repo, found_in_files_to_ignore):
             case [False,False]:                   
+                
                 copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
                 report['Added_to_temp_struct']+=1       
             case [True,False]: 
