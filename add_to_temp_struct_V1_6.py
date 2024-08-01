@@ -11,7 +11,7 @@ from Libraries.handle_files_to_ignore_V1_0 import   read_from_files_to_ignore, d
 from Libraries.reports_V1_4 import report_on_photos
 from Libraries.define_dirs_V1_4 import define_dirs
 
-from Libraries.common_general_functions_V1_4 import *
+from Libraries.common_general_functions_V1_6 import *
 
 # This variant doesn't use an auxiliary dictionary for counting the homonimous names
 # This variant finds the files in the directories 
@@ -26,9 +26,10 @@ from Libraries.common_general_functions_V1_4 import *
 #  2024/05/06 Renamed to add_to_temp_struct_V1_0
 #  2024/06/03 Start adaptation to vers 1.2 by:
 #                        importing the dirs form the define_dirs function
+# 2024/08/01  Version 1.6 will discriminitate files with same creation data and different sizes as "resized"
 
 #---------------------------------------------------------------------------------------------------
-def copy_to_temp_struct(source_path, target_dir_date ):
+def copy_to_temp_struct(source_path, target_dir_date, resized ):
     
     # Check if the source file exists. We already know it exists!
     # if not os.path.exists(source_path):
@@ -42,7 +43,12 @@ def copy_to_temp_struct(source_path, target_dir_date ):
     # Check if the target directory exists, create if not   
     if not os.path.exists(target_path):
         os.makedirs(target_path)
-
+    
+    if resized == True:
+         target_path = os.path.join( target_path, "Resized" )
+         if not os.path.exists(target_path):
+              os.makedirs(target_path)
+     
     try:
         # Get the filename from the source path
         # file_name = os.path.basename(source_path)
@@ -173,7 +179,7 @@ for sd_full_path_name in ( sd_full_path_list ):
             continue
         #---------------------------------------------------------------------------------------------------------------
         # First: search for this file in the respository
-        found_in_repo=search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
+        found_in_repo, resized=search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
             
         #---------------------------------------------------------------------------------------------------------------
         # Second: search for this file in files_to_ignore
@@ -184,7 +190,7 @@ for sd_full_path_name in ( sd_full_path_list ):
 
         match (found_in_repo, found_in_files_to_ignore):
             case [False,False]:                   
-                copy_to_temp_struct( sd_full_path_name, sd_file_creat_date)
+                copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
                 report['Added_to_temp_struct']+=1       
             case [True,False]: 
                 report['Found_in_repo']+=1
