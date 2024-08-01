@@ -84,7 +84,8 @@ report=dict()
 
 report['Tot_files_in_repo']=0
 report['Tot_files_on_SD_dir']=0
-report['Added_to_temp_struct']=0     
+report['Added_to_temp_struct']=0
+report['Added_to_temp_struct_resized']=0      
 report['Found_in_repo']=0
 report['Found_in_ignore']=0
 report['Found_in_both']=0
@@ -96,8 +97,9 @@ report_order['Tot_files_on_SD_dir']=2
 report_order['Found_in_repo']=3
 report_order['Found_in_ignore']=4
 report_order['Found_in_both']=5
-report_order['Added_to_temp_struct']=6     
-report_order['Rejected_count']=7
+report_order['Added_to_temp_struct']=6
+report_order['Added_to_temp_struct_resized']=7           
+report_order['Rejected_count']=8
 
 # This should be checked if exists, its writable and empty
 #---------------------------------------------------------------------------------------------------------------
@@ -194,7 +196,11 @@ for sd_full_path_name in ( sd_full_path_list ):
                 copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
                 report['Added_to_temp_struct']+=1       
             case [True,False]: 
-                print ("Found       ", sd_full_path_name, sd_file_creat_date, resized)
+                # print ("Found       ", sd_full_path_name, sd_file_creat_date, resized)
+                if resized == True:
+                    copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
+                    report['Added_to_temp_struct_resized']+=1
+                           
                 report['Found_in_repo']+=1
             case [False,True]: 
                 report['Found_in_ignore']+=1 
