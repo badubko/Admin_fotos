@@ -95,6 +95,7 @@ def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_fil
         local_counter=0
         local_key=sd_file_name+';'+str(local_counter)
         # found_in_repo=False
+        
         if local_key in  full_path_dict:
            
             # Explore all ocurrences in repo
