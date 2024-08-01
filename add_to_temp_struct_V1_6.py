@@ -190,10 +190,11 @@ for sd_full_path_name in ( sd_full_path_list ):
 
         match (found_in_repo, found_in_files_to_ignore):
             case [False,False]:                   
-                
+                # print ("Not Found       ", sd_full_path_name, sd_file_creat_date, resized)
                 copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
                 report['Added_to_temp_struct']+=1       
             case [True,False]: 
+                print ("Found       ", sd_full_path_name, sd_file_creat_date, resized)
                 report['Found_in_repo']+=1
             case [False,True]: 
                 report['Found_in_ignore']+=1 
