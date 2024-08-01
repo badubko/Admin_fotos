@@ -1,0 +1,25 @@
+time ./add_to_temp_struct_V1_4.py 
+Python version: 3.12.4 (main, Jun  8 2024, 18:29:57) [GCC 9.4.0]
+
+SD path:          /media/badubko/SDHC1_BASIL/DCIM
+Temp struct path: /samba/public-q/Temp_Structs/2024-07-29_SDHC1_Basil
+Repo full path:   /samba/public-q/Photos/Dir1
+Files to ignore:  /samba/public-q/Photos/Test_New/files_to_ignore_V1.0.csv
+Error: [Errno 13] Permission denied: '/samba/public-q/Temp_Structs/2024-07-29_SDHC1_Basil/4720-32-00/Canon_SX40_SN_4720_3200_5860.jpg'
+Error: [Errno 13] Permission denied: '/samba/public-q/Temp_Structs/2024-07-29_SDHC1_Basil/4720-32-00/Canon_SX40_SN_4720_3200_5860.jpg'
+Error: [Errno 13] Permission denied: '/samba/public-q/Temp_Structs/2024-07-29_SDHC1_Basil/4720-32-00/Canon_SX40_SN_4720_3200_5860.pdf'
+Error: [Errno 13] Permission denied: '/samba/public-q/Temp_Structs/2024-07-29_SDHC1_Basil/4720-32-00/Canon_SX40_SN_4720_3200_5860.pdf'
+Error: [Errno 13] Permission denied: '/samba/public-q/Temp_Structs/2024-07-29_SDHC1_Basil/4720-32-00/Canon_SX40_SN_4720_3200_5860.pdf'
+
+Tot_files_in_repo:         33408
+Tot_files_on_SD_dir:        4973
+Found_in_repo:              3500
+Found_in_ignore:             143
+Found_in_both:                 0
+Added_to_temp_struct:       1330
+Rejected_count:                0
+
+real	55m34,871s
+user	48m44,883s
+sys	4m15,756s
+$ 
