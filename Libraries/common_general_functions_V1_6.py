@@ -111,10 +111,11 @@ def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_fil
                   # print (sd_full_path_name, sd_file_creat_date, sd_file_size )
                   if sd_file_creat_date == repo_file_creat_date: 
                       if sd_file_size == repo_file_size:
-                          resized= False
+                         # resized= False
+                         return True, False
                       else:
-                          resized=True
-                      return True, resized  
+                         # resized = True
+                         return True, True  
                   else:
                      local_counter+=1
                      local_key=sd_file_name+';'+str(local_counter)
