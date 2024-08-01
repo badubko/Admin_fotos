@@ -9,7 +9,7 @@ def report_on_photos(report, report_order):
 
 
 
-    fmt_str_1 = "{:<25} {:>6}"
+    fmt_str_1 = "{:<35} {:>6}"
     
     print()
 
