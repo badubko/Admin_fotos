@@ -183,10 +183,10 @@ for sd_full_path_name in ( sd_full_path_list ):
         
         sd_file_size=get_file_size(sd_full_path_name)    
         
-        found_in_repo=search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
+        found_in_repo, resized =search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
         # print (sd_full_path_name, found_in_repo)
         
-        found_in_temp_struct=search_in_dictionary(temp_struct_full_path_list_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
+        found_in_temp_struct, resized =search_in_dictionary(temp_struct_full_path_list_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
         # print ( "Repo:" , found_in_repo, "T_S:", found_in_temp_struct, sd_file_name)
         
         

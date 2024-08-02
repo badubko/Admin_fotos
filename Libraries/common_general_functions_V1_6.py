@@ -112,7 +112,7 @@ def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_fil
                   if sd_file_creat_date == repo_file_creat_date: 
                       if sd_file_size == repo_file_size:
                          # resized= False
-                         return True, False
+                         return True, False     # Am chotsten...
                       else:
                          # resized = True
                          return True, True  
