@@ -65,6 +65,7 @@ report['Tot_files_in_repo']=0
 report['Tot_files_on_SD_dir']=0
 
 report['Found_in_repo']=0
+report['Found_in_repo_resized']=0
 report['Files in Temp structure']=0
 report['Found_in_ignore']=0
 report['Found_in_temp_struct']=0
@@ -77,13 +78,14 @@ report_order=dict()
 report_order['Tot_files_in_repo']=1
 report_order['Tot_files_on_SD_dir']=2
 report_order['Found_in_repo']=3
-report_order['Files in Temp structure']=4
-report_order['Found_in_ignore']=5
-report_order['Found_in_temp_struct']=6
-# report_order['Found_in_both']=7  # Skipped on purpouse: not implemented yet
-report_order['Found_in_all']=8
-report_order['Added_to_ignore_files']=9   
-report_order['Rejected_count']=10
+report_order['Found_in_repo_resized']=4
+report_order['Files in Temp structure']=5
+report_order['Found_in_ignore']=6
+report_order['Found_in_temp_struct']=7
+# report_order['Found_in_both']=8  # Skipped on purpouse: not implemented yet
+report_order['Found_in_all']=9
+report_order['Added_to_ignore_files']=10   
+report_order['Rejected_count']=11
 
 #---------------------------------------------------------------------------------------------------------------
 # Get the directory names and files_to_ignore_path
@@ -183,9 +185,10 @@ for sd_full_path_name in ( sd_full_path_list ):
         
         sd_file_size=get_file_size(sd_full_path_name)    
         
-        found_in_repo, resized =search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
+        found_in_repo, resized_in_repo =search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
         # print (sd_full_path_name, found_in_repo)
         
+        # resized is meaningless here, just to comply with the function.
         found_in_temp_struct, resized =search_in_dictionary(temp_struct_full_path_list_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
         # print ( "Repo:" , found_in_repo, "T_S:", found_in_temp_struct, sd_file_name)
         
@@ -205,18 +208,38 @@ for sd_full_path_name in ( sd_full_path_list ):
                lines_to_add_in_ignore_files.append(line_to_add)
 
             case (True, False, False):
-               report['Found_in_repo']+=1
+                if resized_in_repo == False:
+                    report['Found_in_repo']+=1
+                else:
+                    report['Found_in_repo_resized']+=1
+                    report['Added_to_ignore_files']+=1
+                    line_to_add=sd_file_name+ ':'+ str(sd_file_size) +':'+ sd_file_creat_date
+                    lines_to_add_in_ignore_files.append(line_to_add)   
             
-            case (False, True, False):
+            case (True, True, False):      #OK
+                if resized_in_repo == True:
+                    report['Found_in_repo_resized']+=1
+                    report['Found_in_temp_struct']+=1
+                else:
+                    report['Found_in_repo']+=1
+                    report['Found_in_temp_struct']+=1
+            
+            case (False, True, False):   #OK
                report['Found_in_temp_struct']+=1
                
-            case (False, False, True):
+            case (False, False, True):   #OK
                report['Found_in_ignore']+=1
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
                # print("---->In Ignore:", sd_file_name)
                 
-
-            
+            case (True, False, False):
+                if resized_in_repo == True:
+                    report['Found_in_repo_resized']+=1
+                    report['Found_in_ignore']+=1
+                else:
+                     report['Found_in_all']+=1   
+                 
+                 
             case _:
                 report['Found_in_all']+=1
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
