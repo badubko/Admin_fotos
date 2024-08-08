@@ -126,6 +126,7 @@ quit_if_dir_not_empty(temp_struct_path)
 
 #---------------------------------------------------------------------------------------------------------------
 # If SD dir is empty, nothing to do here...
+check_if_dir_exists(sd_full_dir)
 quit_if_empty(sd_full_dir)
 
 # Get the list of files from the SD card to check against the repository
