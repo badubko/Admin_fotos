@@ -109,24 +109,24 @@ def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_fil
                   repo_file_size=get_file_size(full_path_dict[local_key])
                   
                   # print (full_path_dict[local_key] , repo_file_creat_date,repo_file_size) 
-                  print (sd_file_name,  "SD:", sd_file_size , "Repo:",  repo_file_size)
+                  # print (sd_file_name,  "SD:", sd_file_size , "Repo:",  repo_file_size)
                   if sd_file_creat_date == repo_file_creat_date: 
                       if sd_file_size == repo_file_size:
                          found_in_repo=True
                          resized= False
-                         return True, False     # Am chotsten...
+                         return found_in_repo, resized     
                       else:
                          found_in_repo=True     #<<<-------
                          resized = True
-                         return True, True  
+                         return found_in_repo, resized  
                   else:
                      local_counter+=1
                      local_key=sd_file_name+';'+str(local_counter)
                      continue
-            return False, resized
+            return found_in_repo, resized # False, False
                         
         else:
-            return   False, resized    #  found_in_repo=False  , resized= False        
+            return   found_in_repo, resized    #  found_in_repo=False  , resized= False        
 #---------------------------------------------------------------------------------------------------------------
 
 def search_in_files_to_ignore( ignore_files_creat_date_dict, ignore_files_size_dict, sd_file_name, sd_file_creat_date, sd_file_size  ):
