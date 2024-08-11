@@ -11,7 +11,7 @@ from Libraries.handle_files_to_ignore_V1_0 import   read_from_files_to_ignore, d
 from Libraries.reports_V1_4 import report_on_photos
 from Libraries.define_dirs_V1_4 import define_dirs
 
-from Libraries.common_general_functions_V1_6 import *
+from Libraries.common_general_functions_V1_8 import *
 
 # This variant doesn't use an auxiliary dictionary for counting the homonimous names
 # This variant finds the files in the directories 
