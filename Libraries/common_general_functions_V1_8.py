@@ -59,21 +59,28 @@ def check_if_dir_exists(directory='dummy'):
         quit ()
     return
         
-#---------------------------------------------------------------------------------------------------------------   
-def list_files(start_path='.'):
+#---------------------------------------------------------------------------------------------------------------
+def list_files(directories='.'):
     file_list = []
-    if not os.listdir(start_path):
-            print( start_path, ":  This directory exists but is empty. Returning a dummy place holder")
-            file_list = ['/dummy_dir/dummy_place_holder.dum']
-            return file_list
+    
+    for each_dir in directories:
+        check_if_dir_exists (each_dir)
+    
+    for each_dir in directories:    
+        if not os.listdir(each_dir):
+            print( each_dir, ":  This directory exists but is empty. Returning a dummy place holder")
+            file_list.append (each_dir + '/dummy_place_holder.dum')
+            continue
 
-
-    for root, dirs, files in os.walk(start_path):
-        for each_file in files:
-             
-            file_list.append(os.path.join(root, each_file))
+        for root, dirs , files in os.walk(each_dir):
+            for each_file in files:
+                base, ext = os.path.splitext(each_file) 
+                ext = ext.lower()
+                file_list.append(os.path.join(root, base+ext) )
+    
     return file_list
-#---------------------------------------------------------------------------------------------------------------   
+ 
+#---------------------------------------------------------------------------------------------------------------  
 def insert_into_dictionary(full_path_list):
 # Insert files into dictionary
     full_path_dict=dict()
