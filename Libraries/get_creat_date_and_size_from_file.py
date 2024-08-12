@@ -25,7 +25,13 @@ def get_date_from_file(full_path_name, file_name):
     # NO date string found in name, let's see if we can get if from file
     #Define which type of files are going to be analized with xiftool
     
-    allowed_extensions= ['.jpg','mov','.mp4', 'jpeg', '3gpp']
+    # Types to be checked later to verify what happens with exiftool
+    
+    # bmp |  gif | jpg | jpeg | tiff | png  
+    # 3gp | avi | mov | qt | mpg| mpeg4| mp4 | wav | wmv | divx | mjpeg
+    
+    
+    allowed_extensions= [ '.jpg', 'mov', '.mp4', '.jpeg', '.3gpp' ]
     
     extension= Path(full_path_name).suffix.lower()
     
