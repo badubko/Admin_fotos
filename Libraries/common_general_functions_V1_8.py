@@ -60,22 +60,32 @@ def check_if_dir_exists(directory='dummy'):
     return
         
 #---------------------------------------------------------------------------------------------------------------
-def list_files(directories='.'):
+def get_file_list_from_multiple_repos(repo_list):
+    
     file_list = []
     
-    for each_dir in directories:
-        check_if_dir_exists (each_dir)
+    for each_dir in repo_list:
+        file_list=file_list + list_files(each_dir) 
     
-    for each_dir in directories:    
-        if not os.listdir(each_dir):
-            print( each_dir, ":  This directory exists but is empty. Returning a dummy place holder")
-            file_list.append (each_dir + '/dummy_place_holder.dum')
-            continue
+    return file_list
+    
+#---------------------------------------------------------------------------------------------------------------
+def list_files(directory='.'):
+    file_list = []
+    
+    check_if_dir_exists (directory)
+  
+    if not os.listdir(directory):
+            print( directory, ":  This directory exists but is empty. Returning a dummy place holder")
+            file_list.append (directory + '/dummy_place_holder.dum')
+            return file_list
 
-        for root, dirs , files in os.walk(each_dir):
+
+    for root, dirs , files in os.walk(directory):
             for each_file in files:
                 base, ext = os.path.splitext(each_file) 
                 ext = ext.lower()
+            # print (root,  each_file, base, ext)
                 file_list.append(os.path.join(root, base+ext) )
     
     return file_list
