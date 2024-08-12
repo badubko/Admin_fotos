@@ -193,7 +193,7 @@ for sd_full_path_name in ( sd_full_path_list ):
             print ('in 2: ', sd_full_path_name , sd_file_creat_date, reject_file,sd_file_size, "\n")   
             continue
         #---------------------------------------------------------------------------------------------------------------
-        # First: search for this file in the respository
+        # First: search for this file in the repository
         found_in_repo, resized=search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
             
         #---------------------------------------------------------------------------------------------------------------
