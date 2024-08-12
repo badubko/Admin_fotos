@@ -216,19 +216,19 @@ for sd_full_path_name in ( sd_full_path_list ):
 
             case (True, False, False):
                 if resized_in_repo == False:
-                    report['Found_in_repo']+=1
+                    report['Found_in_repos']+=1
                 else:
-                    report['Found_in_repo_resized']+=1
+                    report['Found_in_repos_resized']+=1
                     report['Added_to_ignore_files']+=1
                     line_to_add=sd_file_name+ ':'+ str(sd_file_size) +':'+ sd_file_creat_date
                     lines_to_add_in_ignore_files.append(line_to_add)   
             
             case (True, True, False):      #OK
                 if resized_in_repo == True:
-                    report['Found_in_repo_resized']+=1
+                    report['Found_in_repos_resized']+=1
                     report['Found_in_temp_struct']+=1
                 else:
-                    report['Found_in_repo']+=1
+                    report['Found_in_repos']+=1
                     report['Found_in_temp_struct']+=1
             
             case (False, True, False):   #OK
@@ -241,7 +241,7 @@ for sd_full_path_name in ( sd_full_path_list ):
                 
             case (True, False, False):
                 if resized_in_repo == True:
-                    report['Found_in_repo_resized']+=1
+                    report['Found_in_repos_resized']+=1
                     report['Found_in_ignore']+=1
                 else:
                      report['Found_in_all']+=1   
