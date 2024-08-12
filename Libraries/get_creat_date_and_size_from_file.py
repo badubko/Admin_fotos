@@ -75,7 +75,7 @@ def get_file_size(full_path_name):
        return file_size
     else:
         print ( full_path_name)
-        print("Someting got wrong here: File does not exist.")
+        print("Something got wrong here: File does not exist.")
         quit ()
 #---------------------------------------------------------------------------------------------------        
 # Here comes the main... only to test this functions
