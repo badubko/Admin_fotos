@@ -1,6 +1,7 @@
 #! /usr/bin/python3.12
 
-# add_to_temp_struct_V1_6
+# add_to_temp_struct_V1_8
+# Version 1_8
 
 import shutil
 import os
