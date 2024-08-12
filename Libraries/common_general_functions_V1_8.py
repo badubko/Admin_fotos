@@ -69,8 +69,9 @@ def list_files(start_path='.'):
 
 
     for root, dirs, files in os.walk(start_path):
-        for file in files:
-            file_list.append(os.path.join(root, file))
+        for each_file in files:
+             
+            file_list.append(os.path.join(root, each_file))
     return file_list
 #---------------------------------------------------------------------------------------------------------------   
 def insert_into_dictionary(full_path_list):
