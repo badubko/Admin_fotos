@@ -83,24 +83,26 @@ sd_full_path_list=dict()
 
 report=dict()
 
-report['Tot_files_in_repo']=0
+report['Tot_files_in_repos']=0
 report['Tot_files_on_SD_dir']=0
 report['Added_to_temp_struct']=0
 report['Added_to_temp_struct_resized']=0      
 report['Found_in_repo']=0
+report['Found_in_repo_resized']=0
 report['Found_in_ignore']=0
 report['Found_in_both']=0
 report['Rejected_count']=0
 
 report_order=dict()
-report_order['Tot_files_in_repo']=1
+report_order['Tot_files_in_repos']=1
 report_order['Tot_files_on_SD_dir']=2
 report_order['Found_in_repo']=3
-report_order['Found_in_ignore']=4
-report_order['Found_in_both']=5
-report_order['Added_to_temp_struct']=6
-report_order['Added_to_temp_struct_resized']=7           
-report_order['Rejected_count']=8
+report_order['Found_in_repo_resized']=4
+report_order['Found_in_ignore']=5
+report_order['Found_in_both']=6
+report_order['Added_to_temp_struct']=7
+report_order['Added_to_temp_struct_resized']=8           
+report_order['Rejected_count']=9
 
 # This should be checked if exists, its writable and empty
 #---------------------------------------------------------------------------------------------------------------
@@ -146,7 +148,7 @@ report['Tot_files_on_SD_dir']=len(sd_full_path_list)
 
 repo_full_path_list = get_file_list_from_multiple_repos(repos_to_search_paths)
 
-report['Tot_files_in_repo']=len(repo_full_path_list)  
+report['Tot_files_in_repos']=len(repo_full_path_list)  
 
 # Now insert the repository files in a dictionary using "file_name;N" as the key
 # where N is a consecutive number starting from 0 and increasing as homonimous 
@@ -208,15 +210,19 @@ for sd_full_path_name in ( sd_full_path_list ):
                 # print ("Not Found       ", sd_full_path_name, sd_file_creat_date, resized)
                 copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
                 report['Added_to_temp_struct']+=1       
+            
             case [True,False]: 
                 # print ("Found       ", sd_full_path_name, sd_file_creat_date, resized)
                 if resized == True:
                     copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
                     report['Added_to_temp_struct_resized']+=1
-                           
-                report['Found_in_repo']+=1
+                    report['Found_in_repo_resized']+=1
+                else:
+                    report['Found_in_repo']+=1
+            
             case [False,True]: 
                 report['Found_in_ignore']+=1 
+            
             case [True,True]: 
                 report['Found_in_both']+=1 
             
