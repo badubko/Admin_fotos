@@ -112,15 +112,22 @@ report_order['Rejected_count']=8
 
 sd_full_dir, repos_to_search_paths, temp_struct_path, files_to_ignore_path=define_dirs()
 
+if len(repos_to_search_paths) == 0:
+    print ('No repos paths defined')
+    quit()
+
 #---------------------------------------------------------------------------------------------------------------
 # Print all the relevant dir and file names:
-fmt_str_1 = "{:<17} {}"
+fmt_str_1 = "{:<20} {}"
+fmt_str_2 = "{:<10} {}"
 print()
 print(fmt_str_1.format('SD path:', sd_full_dir))
 print(fmt_str_1.format('Temp struct path:', temp_struct_path))
-print(fmt_str_1.format('Repo to search paths:', repos_to_search_paths))
 print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
 
+print(fmt_str_1.format('Repos to search paths:', ' ') )
+for each_repo_name in repos_to_search_paths:
+    print(fmt_str_2.format('  ', each_repo_name))
 #---------------------------------------------------------------------------------------------------------------
 # This funct will quit if temporary structure dir is not empty  
 quit_if_dir_not_empty(temp_struct_path)
@@ -144,6 +151,10 @@ report['Tot_files_in_repo']=len(repo_full_path_list)
 # Now insert the repository files in a dictionary using "file_name;N" as the key
 # where N is a consecutive number starting from 0 and increasing as homonimous 
 # files are found (a cheap way to build a chain of synonyms)
+
+for each_path in repo_full_path_list:
+    print (each_path)
+
 
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
 

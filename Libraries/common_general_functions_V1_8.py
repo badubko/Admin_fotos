@@ -80,13 +80,12 @@ def list_files(directory='.'):
             file_list.append (directory + '/dummy_place_holder.dum')
             return file_list
 
+    for file in files:
+-            file_list.append(os.path.join(root, file))
 
     for root, dirs , files in os.walk(directory):
             for each_file in files:
-                base, ext = os.path.splitext(each_file) 
-                ext = ext.lower()
-            # print (root,  each_file, base, ext)
-                file_list.append(os.path.join(root, base+ext) )
+                file_list.append(os.path.join(root, each_file) )
     
     return file_list
  

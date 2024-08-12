@@ -61,11 +61,11 @@ temp_struct_full_path_list_dict=dict()
 lines_to_add_in_ignore_files=[]
 
 report=dict()
-report['Tot_files_in_repo']=0
+report['Tot_files_in_repos']=0
 report['Tot_files_on_SD_dir']=0
 
-report['Found_in_repo']=0
-report['Found_in_repo_resized']=0
+report['Found_in_repos']=0
+report['Found_in_repos_resized']=0
 report['Files in Temp structure']=0
 report['Found_in_ignore']=0
 report['Found_in_temp_struct']=0
@@ -75,10 +75,10 @@ report['Rejected_count']=0
 
 
 report_order=dict()
-report_order['Tot_files_in_repo']=1
+report_order['Tot_files_in_repos']=1
 report_order['Tot_files_on_SD_dir']=2
-report_order['Found_in_repo']=3
-report_order['Found_in_repo_resized']=4
+report_order['Found_in_repos']=3
+report_order['Found_in_repos_resized']=4
 report_order['Files in Temp structure']=5
 report_order['Found_in_ignore']=6
 report_order['Found_in_temp_struct']=7
@@ -91,17 +91,24 @@ report_order['Rejected_count']=11
 # Get the directory names and files_to_ignore_path
 #---------------------------------------------------------------------------------------------------------------
 
-sd_full_dir, repo_full_path, temp_struct_path, files_to_ignore_path=define_dirs()
+sd_full_dir, repos_to_search_paths , temp_struct_path, files_to_ignore_path=define_dirs()
+
+if len(repos_to_search_paths) == 0:
+    print ('No repos paths defined')
+    quit()
 
 #---------------------------------------------------------------------------------------------------------------
 # Print all the relevant dir and file names:
-fmt_str_1 = "{:<17} {}"
-fmt_str_2 = "{:<25} {}"
+fmt_str_1 = "{:<20} {}"
+fmt_str_2 = "{:<10} {}"
 print()
 print(fmt_str_1.format('SD path:', sd_full_dir))
 print(fmt_str_1.format('Temp struct path:', temp_struct_path))
-print(fmt_str_1.format('Repo full path:', repo_full_path))
 print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
+
+print(fmt_str_1.format('Repos to search paths:', ' ') )
+for each_repo_name in repos_to_search_paths:
+    print(fmt_str_2.format('  ', each_repo_name))
 
 #---------------------------------------------------------------------------------------------------------------
 # Check directories
@@ -110,7 +117,6 @@ check_if_dir_exists(sd_full_dir)
 
 quit_if_empty(sd_full_dir)
 
-check_if_dir_exists(repo_full_path)
 
 #---------------------------------------------------------------------------------------------------------------
 # Get file list from SD card
@@ -125,7 +131,8 @@ report['Tot_files_on_SD_dir']=len(sd_full_path_list)
 #---------------------------------------------------------------------------------------------------------------
 # Get file list from central repository aka repo
 #
-repo_full_path_list = list_files(repo_full_path)
+repo_full_path_list = get_file_list_from_multiple_repos(repos_to_search_paths)
+
 # print (repo_full_path_list)
 report['Tot_files_in_repo']=len(repo_full_path_list) 
 
