@@ -110,7 +110,7 @@ report_order['Rejected_count']=8
 # Get the directory names and files_to_ignore_path
 #---------------------------------------------------------------------------------------------------------------
 
-sd_full_dir, repo_full_path, temp_struct_path, files_to_ignore_path=define_dirs()
+sd_full_dir, repos_to_search_paths, temp_struct_path, files_to_ignore_path=define_dirs()
 
 #---------------------------------------------------------------------------------------------------------------
 # Print all the relevant dir and file names:
@@ -118,7 +118,7 @@ fmt_str_1 = "{:<17} {}"
 print()
 print(fmt_str_1.format('SD path:', sd_full_dir))
 print(fmt_str_1.format('Temp struct path:', temp_struct_path))
-print(fmt_str_1.format('Repo full path:', repo_full_path))
+print(fmt_str_1.format('Repo to search paths:', repos_to_search_paths))
 print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
 
 #---------------------------------------------------------------------------------------------------------------
@@ -137,12 +137,12 @@ report['Tot_files_on_SD_dir']=len(sd_full_path_list)
 
 #---------------------------------------------------------------------------------------------------------------
 
-repo_full_path_list = list_files(repo_full_path)
+repo_full_path_list = get_file_list_from_multiple_repos(repos_to_search_paths)
 
 report['Tot_files_in_repo']=len(repo_full_path_list)  
 
 # Now insert the repository files in a dictionary using "file_name;N" as the key
-# where N is a consecutive numbrer starting from 0 and increasing as homonimous 
+# where N is a consecutive number starting from 0 and increasing as homonimous 
 # files are found (a cheap way to build a chain of synonyms)
 
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
