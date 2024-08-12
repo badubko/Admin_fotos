@@ -152,8 +152,8 @@ report['Tot_files_in_repo']=len(repo_full_path_list)
 # where N is a consecutive number starting from 0 and increasing as homonimous 
 # files are found (a cheap way to build a chain of synonyms)
 
-for each_path in repo_full_path_list:
-    print (each_path)
+# for each_path in repo_full_path_list:
+    # print (each_path)
 
 
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
