@@ -80,22 +80,27 @@ def list_files(directory='.'):
             file_list.append (directory + '/dummy_place_holder.dum')
             return file_list
 
-    for file in files:
--            file_list.append(os.path.join(root, file))
-
-    for root, dirs , files in os.walk(directory):
-            for each_file in files:
-                file_list.append(os.path.join(root, each_file) )
+    for root, dirs, files in os.walk(directory):
+        for each_file in files:
+            file_list.append(os.path.join(root, each_file))
     
     return file_list
  
 #---------------------------------------------------------------------------------------------------------------  
 def insert_into_dictionary(full_path_list):
-# Insert files into dictionary
+    # Insert files into dictionary, using the file name as the key,
+    # with the extension  converted to lowercase.
+    # The full path name is stored "as is"
+    
     full_path_dict=dict()
 
     for full_path_name in ( full_path_list ):
         file_name=os.path.basename(full_path_name)
+        name, ext = os.path.splitext(file_name)
+        # Convert the extension to lowercase
+        ext = ext.lower()
+        # Combine the name and the lowercase extension
+        file_name = name + ext
          
         counter=0
         while file_name+';'+str(counter) in  full_path_dict:
@@ -107,17 +112,24 @@ def insert_into_dictionary(full_path_list):
 
 #---------------------------------------------------------------------------------------------------------------
 def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size ):
-# First: search for this file in the dictionary. Could be either the central repository or the temp_structure
+       # First: search for this file in the dictionary. 
+       #Could be used either on the central repository or the temp_structure
+        
         found_in_repo=False
         resized=False
         local_counter=0
-        local_key=sd_file_name+';'+str(local_counter)
         
+        # Convert extension to lower case 
+        base, ext = os.path.splitext(sd_file_name) 
+        ext = ext.lower()
+        sd_file_name=base+ext
+        
+        local_key=sd_file_name+';'+str(local_counter)
         
         if local_key in  full_path_dict:
            
             # Explore all ocurrences in repo
-            while local_key in  full_path_dict:
+            while local_key in  full_path_dict :
                        
                   repo_file_name=os.path.basename(full_path_dict[local_key])
                   
