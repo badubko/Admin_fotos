@@ -75,6 +75,10 @@ def read_from_files_to_ignore(file_path):
                     continue
               
                 file_name, file_size, file_creation_date = fields
+                base, ext = os.path.splitext(file_name) 
+                ext = ext.lower()
+                file_name=base+ext
+                
                 counter=0
                 while file_name+';'+str(counter) in  ignore_files_creat_date_dict:
                       counter +=1
@@ -200,9 +204,9 @@ if __name__ == '__main__':
     for file_name, ignore_files_creat_date in ignore_files_creat_date_dict1.items():
         print ( file_name, ignore_files_creat_date, ignore_files_size_dict1[file_name])
         
-    array_of_lines = ['Line 1', 'Line 2', 'Line 3']
-    # array_of_lines = []
-    path="/samba/public-q/Photos/Test_New/kaka.csv" 
-    write_lines_to_files_to_ignore(path,array_of_lines, sd_full_dir , temp_struct_path, repo_full_path)
+    # array_of_lines = ['Line 1', 'Line 2', 'Line 3']
+    # # array_of_lines = []
+    # path="/samba/public-q/Photos/Test_New/kaka.csv" 
+    # write_lines_to_files_to_ignore(path,array_of_lines, sd_full_dir , temp_struct_path, repo_full_path)
     
    
