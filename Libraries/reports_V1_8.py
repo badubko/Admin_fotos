@@ -5,13 +5,16 @@
 # from reports import report_on_photos
 
 
-def report_on_photos(report, report_order):
+def report_on_photos(report, report_order, file_count_in_repo):
 
 
 
     fmt_str_1 = "{:<35} {:>6}"
     
     print()
+    
+    for key in file_count_in_repo:
+        print ( key, ':  ', file_count_in_repo[key])
 
 
 # Create a list of tuples (key, value) sorted by the order specified in report_order
@@ -46,6 +49,6 @@ if __name__ == '__main__':
     report_order['Added_to_temp_struct']=6     
     report_order['Rejected_count']=7
 
-    report_on_photos(report, report_order)
+    report_on_photos(report, report_order, file_count_in_repo)
     
 
