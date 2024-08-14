@@ -114,7 +114,7 @@ def sort_lines_by_first_field(array_of_lines):
     return sorted_array
        
 #---------------------------------------------------------------------------------------------------------------
-def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_dir , temp_struct_path, repo_full_path):
+def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_dir , temp_struct_path, repos_full_paths):
      """
     Append lines from array_of_lines to the file specified by file_path.
 
@@ -133,13 +133,13 @@ def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_d
 # Format the current date and time as a string
      formatted_datetime = current_datetime.strftime("%Y-%m-%d %H:%M:%S")
      separator='#-------------------------------------------------------------------------------------------------\n'
-     
+     fmt_str_1 = "{:<15} {}"
      line1= "# Added by:" +  sys.argv[0]+'\n'       
-     line2="# On:" + formatted_datetime+'\n'    
+     line2="# On: " + formatted_datetime+'\n'    
             
      line3="# SD path:                " + sd_full_dir+'\n'   
      line4="# Temp struct path: " + temp_struct_path+'\n'   
-     line5="# Repo full path:      "+ repo_full_path+'\n'    
+     line5="# Repos full paths:      "+'\n'    
      
      try:
         with open(file_path, 'a') as file:
@@ -150,6 +150,11 @@ def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_d
             file.write( line3)
             file.write( line4)
             file.write( line5)
+            
+            for each_repo_name in repos_full_paths:
+                 file.write( '#     '+each_repo_name +'\n')
+                # print(fmt_str_1.format('  ', each_repo_name))
+                        
             file.write(separator)
             
             if len(array_of_lines_to_write) == 0:
@@ -185,12 +190,20 @@ if __name__ == '__main__':
 
     repo_full_path = '/samba/public-q/Photos/Test_New/Repo'
 # repo_full_path = '/samba/public-q/Photos/Dir1'
-
+    repos_to_search_paths= [ 
+                              # "/samba/public-q/Photos/Dir1/2023/2023-01-19_Trenes_Est_Salvador_Maria" ,
+                               # "/samba/public-q/Photos/Test_New/empty_dir",
+                                # "/kaka/kakita",
+                              # "/samba/public-q/Photos/Dir1/2022/2022-01-20_Rio_Manso",
+                              
+                                 "/samba/public-q/Photos/Dir1", 
+                                 "/samba/badubko-q/Photos/Dir0" 
+                                ]
     temp_struct_path='/samba/public-q/Photos/Test_New/Estr_temp'
 
     files_to_ignore_path = "/samba/public-q/Photos/Test_New/files_to_ignore_V1.0.csv"
 #----------------------------------------------------------------------------------------------------------------
-    print (description_of_files_to_ignore.__doc__)  
+#    print (description_of_files_to_ignore.__doc__)  
     
     if len(sys.argv) < 2:
         print ("Provide a filename.csv as an argument")
@@ -201,12 +214,12 @@ if __name__ == '__main__':
     # print ( ignore_files_size_dict1)
     # print  (ignore_files_creat_date_dict1)
 
-    for file_name, ignore_files_creat_date in ignore_files_creat_date_dict1.items():
-        print ( file_name, ignore_files_creat_date, ignore_files_size_dict1[file_name])
+    # for file_name, ignore_files_creat_date in ignore_files_creat_date_dict1.items():
+        # print ( file_name, ignore_files_creat_date, ignore_files_size_dict1[file_name])
         
-    # array_of_lines = ['Line 1', 'Line 2', 'Line 3']
-    # # array_of_lines = []
-    # path="/samba/public-q/Photos/Test_New/kaka.csv" 
-    # write_lines_to_files_to_ignore(path,array_of_lines, sd_full_dir , temp_struct_path, repo_full_path)
+    array_of_lines = ['Line 1', 'Line 2', 'Line 3']
+    # array_of_lines = []
+    path="/samba/public-q/Photos/Test_New/kaka.csv" 
+    write_lines_to_files_to_ignore(path,array_of_lines, sd_full_dir , temp_struct_path, repos_to_search_paths)
     
    
