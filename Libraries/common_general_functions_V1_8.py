@@ -63,11 +63,14 @@ def check_if_dir_exists(directory='dummy'):
 def get_file_list_from_multiple_repos(repo_list):
     
     file_list = []
+    file_count_in_repo=dict()
     
     for each_dir in repo_list:
-        file_list=file_list + list_files(each_dir) 
+        file_list_of_repo=list_files(each_dir) 
+        file_count_in_repo[each_dir]=len(file_list_of_repo)
+        file_list=file_list + file_list_of_repo
     
-    return file_list
+    return file_list, file_count_in_repo
     
 #---------------------------------------------------------------------------------------------------------------
 def list_files(directory='.'):
@@ -161,6 +164,11 @@ def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_fil
 def search_in_files_to_ignore( ignore_files_creat_date_dict, ignore_files_size_dict, sd_file_name, sd_file_creat_date, sd_file_size  ):
         found_in_files_to_ignore=False
         counter_ignore=0 
+        
+        base, ext = os.path.splitext(sd_file_name) 
+        ext = ext.lower()
+        sd_file_name=base+ext
+                
         ignore_key=sd_file_name+';'+str(counter_ignore)
         
         if ignore_key in ignore_files_creat_date_dict:
@@ -183,4 +191,3 @@ def search_in_files_to_ignore( ignore_files_creat_date_dict, ignore_files_size_d
             return False    # No such file name is present in the files_to_ignore listing
                                        # found_in_files_to_ignore= False
     
-#---------------------------------------------------------------------------------------------------------------
