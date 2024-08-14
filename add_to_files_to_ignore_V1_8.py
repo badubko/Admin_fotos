@@ -134,7 +134,7 @@ report['Tot_files_on_SD_dir']=len(sd_full_path_list)
 repo_full_path_list = get_file_list_from_multiple_repos(repos_to_search_paths)
 
 # print (repo_full_path_list)
-report['Tot_files_in_repo']=len(repo_full_path_list) 
+report['Tot_files_in_repos']=len(repo_full_path_list) 
 
 # Insert repo files in a dictionary
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
@@ -263,7 +263,7 @@ for sd_full_path_name in ( sd_full_path_list ):
 
 
 # This is the real thing, let's write the lines to files_to_ignore.csv
-write_lines_to_files_to_ignore(files_to_ignore_path, lines_to_add_in_ignore_files, sd_full_dir, temp_struct_path, repo_full_path)
+write_lines_to_files_to_ignore(files_to_ignore_path, lines_to_add_in_ignore_files, sd_full_dir, temp_struct_path, repos_to_search_paths)
 
 
 report_on_photos(report, report_order)
