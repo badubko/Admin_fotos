@@ -81,6 +81,8 @@ repo_full_path_dict=dict()                    # dictionary   file_name+';'+hom_c
 
 sd_full_path_list=dict() 
 
+file_count_in_repo=dict()
+
 report=dict()
 
 report['Tot_files_in_repos']=0
@@ -146,7 +148,7 @@ report['Tot_files_on_SD_dir']=len(sd_full_path_list)
 
 #---------------------------------------------------------------------------------------------------------------
 
-repo_full_path_list = get_file_list_from_multiple_repos(repos_to_search_paths)
+repo_full_path_list, file_count_in_repo= get_file_list_from_multiple_repos(repos_to_search_paths)
 
 report['Tot_files_in_repos']=len(repo_full_path_list)  
 
@@ -166,6 +168,7 @@ repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
 #---------------------------------------------------------------------------------------------------------------
 
 ignore_files_size_dict, ignore_files_creat_date_dict =  read_from_files_to_ignore(files_to_ignore_path)
+
 
 #---------------------------------------------------------------------------------------------------------------
 
@@ -232,4 +235,4 @@ for sd_full_path_name in ( sd_full_path_list ):
         
         continue  # Not needed but kind of nice for closing the for loop... 
         
-report_on_photos(report, report_order) 
+report_on_photos(report, report_order, file_count_in_repo) 
