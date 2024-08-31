@@ -2,7 +2,7 @@
 
 # -*- coding: utf-8 -*-
 #
-#  add_to_ignore_files_V1.0.py
+#  add_to_ignore_files_V1.82.py
 #  
 #  Copyright 2024 Basilio Dubko <badubko@gmail.com>
 #  
@@ -23,7 +23,16 @@
 #  
 #---------------------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------------------
-# Version 1_0 Shows the lines that will be written to ignore_files register
+# if file on SD card:
+# does not Exist in repo 
+# does not Exist in temp struct
+# does not Exist in files_to_ignore.csv
+# Will add a line containing file_name, file_size, file_creation_date to   files_to_ignore.csv
+#---------------------------------------------------------------------------------------------------------------
+# Append to files_to_ignore.csv
+# a banner (Containing  dates, etc, etc)
+# all lines in files_to_ignore_list 
+#---------------------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------------------
 import shutil
 import os
@@ -65,12 +74,12 @@ lines_to_add_in_ignore_files=[]
 report=dict()
 report['Tot_files_in_repos']=0
 report['Tot_files_on_SD_dir']=0
-
 report['Found_in_repos']=0
 report['Found_in_repos_resized']=0
 report['Files in Temp structure']=0
 report['Found_in_ignore']=0
 report['Found_in_temp_struct']=0
+report['in_repo_and_ignore']=0
 report['Found_in_all']=0
 report['Added_to_ignore_files']=0
 report['Rejected_count']=0
@@ -84,7 +93,7 @@ report_order['Found_in_repos_resized']=4
 report_order['Files in Temp structure']=5
 report_order['Found_in_ignore']=6
 report_order['Found_in_temp_struct']=7
-# report_order['Found_in_both']=8  # Skipped on purpouse: not implemented yet
+report_order['in_repo_and_ignore']=8
 report_order['Found_in_all']=9
 report_order['Added_to_ignore_files']=10   
 report_order['Rejected_count']=11
@@ -207,7 +216,7 @@ for sd_full_path_name in ( sd_full_path_list ):
         # print ( "Found in ignore:", found_in_files_to_ignore, sd_file_name)
 
         match (found_in_repo, found_in_temp_struct, found_in_files_to_ignore):
-            case [False,False,False]:
+            case [False,False,False]:   #OK
                report['Added_to_ignore_files']+=1
                
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
@@ -216,52 +225,39 @@ for sd_full_path_name in ( sd_full_path_list ):
                line_to_add=sd_file_name+ ':'+ str(sd_file_size) +':'+ sd_file_creat_date
                lines_to_add_in_ignore_files.append(line_to_add)
 
-            case (True, False, False):
+            case (False, False, True):  # OK  Found  in ignore
+               report['Found_in_ignore']+=1
+
+            case (False, True, False):   # OK Found in temp struct 
+               report['Found_in_temp_struct']+=1
+            
+            case (True, False, False):  #OK
                 if resized_in_repo == False:
-                    report['Found_in_repos']+=1
+                    report['Found_in_repos']+=1     
                 else:
                     report['Found_in_repos_resized']+=1
                     report['Added_to_ignore_files']+=1
                     line_to_add=sd_file_name+ ':'+ str(sd_file_size) +':'+ sd_file_creat_date
                     lines_to_add_in_ignore_files.append(line_to_add)   
             
-            case (True, True, False):      #OK
-                if resized_in_repo == True:
+            case (True, True, False):     # OK 
+                if resized_in_repo == True:  # Found in repo as resized; want to keep a copy of what was found on SD
                     report['Found_in_repos_resized']+=1
                     report['Found_in_temp_struct']+=1
-                else:
+                else:                                         # This won't happen as file shouldn't have been copied previously to temp struct
                     report['Found_in_repos']+=1
                     report['Found_in_temp_struct']+=1
             
-            case (False, True, False):   #OK
-               report['Found_in_temp_struct']+=1
-               
-            case (False, False, True):   #OK
-               report['Found_in_ignore']+=1
-               # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
-               # print("---->In Ignore:", sd_file_name)
-                
-            case (True, False, False):
-                if resized_in_repo == True:
-                    report['Found_in_repos_resized']+=1
-                    report['Found_in_ignore']+=1
-                else:
-                     report['Found_in_all']+=1   
+            case ( True , False, True ): #  OK
+               report['in_repo_and_ignore']+=1    #  found un repo and in ignore... -> Inconsistent 
+                                
                  
-                 
-            case _:
-                report['Found_in_all']+=1
-               # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
-               # pass
+            case  ( True , True, True ): # OK
+                report['Found_in_all']+=1       # Inconsistent. Should never happen...
+
 
         continue  # Not needed but kind of nice for closing the for loop...
-        
-        # case ( False , True , False )
-        # case( False , True , True )
-        # case( True , False , False )
-        # case( True , False , True )
-        # case( True , True , False )
-        # case( True , True , True )
+
 
 
 # This is the real thing, let's write the lines to files_to_ignore.csv
@@ -270,18 +266,4 @@ write_lines_to_files_to_ignore(files_to_ignore_path, lines_to_add_in_ignore_file
 
 report_on_photos(report, report_order, file_count_in_repo)
 
-        
-quit()
-        
-# if file
-# not Exists in repo 
-# not Exists in temp struct
-# not Exists in files_to_ignore.csv
-# Add a line containing file_name, file_size, file_creation_date to   files_to_ignore_list
-#---------------------------------------------------------------------------------------------------------------
-# Append to files_to_ignore.csv
-# a banner (Containing  dates, etc, etc)
-# all lines in files_to_ignore_list 
-#---------------------------------------------------------------------------------------------------------------
 
-#---------------------------------------------------------------------------------------------------------------
