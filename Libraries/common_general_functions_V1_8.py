@@ -137,7 +137,8 @@ def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_fil
                   repo_file_name=os.path.basename(full_path_dict[local_key])
                   
                   # Get repo_file_creat_date  and repo_file_size for later use...
-                  repo_file_creat_date, reject_file= get_date_from_file(full_path_dict[local_key], repo_file_name)
+                  # In this case, get_ctime_from_dir is always False as we are not reading from the SD card
+                  repo_file_creat_date, reject_file= get_date_from_file(full_path_dict[local_key], repo_file_name, False)
                   repo_file_size=get_file_size(full_path_dict[local_key])
                   
                   # print (full_path_dict[local_key] , repo_file_creat_date,repo_file_size) 
