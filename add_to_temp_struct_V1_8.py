@@ -183,7 +183,7 @@ for sd_full_path_name in ( sd_full_path_list ):
 #        key=sd_file_name+';'+str(counter)
         # print ( sd_file_name , key)
         # For file in sd card, get creation date as it would be needed in any case
-        sd_file_creat_date, reject_file=get_date_from_file(sd_full_path_name,sd_file_name)
+        sd_file_creat_date, reject_file=get_date_from_file(sd_full_path_name,sd_file_name, get_ctime_from_dir)
         
         # print ('in 1: ', sd_full_path_name , sd_file_creat_date, reject_file,"\n")   
         
