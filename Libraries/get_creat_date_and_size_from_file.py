@@ -2,17 +2,17 @@
 import shutil
 import os
 import re
+import datetime
 import subprocess
 from pathlib import Path
 
-def get_date_from_file(full_path_name, file_name):
+def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
        
     # Define patterns for date formats
     date_patterns = [
         r'(\d{4})[\-_]?(\d{2})[\-_]?(\d{2})',  # YYYY-MM-DD, YYYY_MM_DD, YYYYMMDD
     ]
     
-
     
     # Search for date patterns in the file name
     for pattern in date_patterns:
@@ -23,7 +23,7 @@ def get_date_from_file(full_path_name, file_name):
             return f"{year}-{month.zfill(2)}-{day.zfill(2)}", reject_file
     
     # NO date string found in name, let's see if we can get if from file
-    #Define which type of files are going to be analized with xiftool
+    #Define which type of files are going to be analized with exiftool
     
     # Types to be checked later to verify what happens with exiftool
     
@@ -40,8 +40,20 @@ def get_date_from_file(full_path_name, file_name):
         creation_date = '1000-01-01'
         return creation_date, reject_file
     
-
-
+    # If get_ctime_from_dir== True -> get time from directory
+    if get_ctime_from_dir == True:
+    # Get the creation time of the file in seconds since the epoch
+        creation_time = os.path.getmtime(full_path_name)
+    
+    # Convert the creation time to a datetime object
+        creation_date = datetime.datetime.fromtimestamp(creation_time)
+    
+    # Format the datetime object as 'YYYY-mm-dd'
+        creation_date = creation_date.strftime('%Y-%m-%d')
+        reject_file='False'
+        return creation_date, reject_file
+        
+        
     # Try getting creation date using exiftool
     reject_file=False
     try:
@@ -90,9 +102,14 @@ if __name__ == '__main__':
     full_path_name=sys.argv[1]
     file_name=os.path.basename( full_path_name)
     
+    # 3rd parameter ommited as it will take the default in the function definition
     creation_date, reject= get_date_from_file(full_path_name, file_name)
     file_size=get_file_size(full_path_name)
     
-    print('Test')
+    print('Test with exiftool')
     print (full_path_name,creation_date, file_size,reject)
     
+       
+    print('Test from dir')
+    creation_date, reject= get_date_from_file(full_path_name, file_name, True)
+    print (full_path_name,creation_date, reject)
