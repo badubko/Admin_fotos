@@ -41,7 +41,7 @@ import sys
 from datetime import datetime
 
 from Libraries.handle_files_to_ignore_V1_0 import   read_from_files_to_ignore, write_lines_to_files_to_ignore, description_of_files_to_ignore
-from Libraries.reports_V1_8 import report_on_photos
+from Libraries.reports_V1_86 import common_report_defs,  report_on_photos
 from Libraries.common_general_functions_V1_8 import *
 from Libraries.define_dirs_V1_4 import define_dirs
 
@@ -71,32 +71,13 @@ file_count_in_repo=dict()
 
 lines_to_add_in_ignore_files=[]
 
+#---------------------------------------------------------------------------------------------------------------
+# Get the initialization of counters and the report order of the counters 
 report=dict()
-report['Tot_files_in_repos']=0
-report['Tot_files_on_SD_dir']=0
-report['Found_in_repos']=0
-report['Found_in_repos_resized']=0
-report['Files in Temp structure']=0
-report['Found_in_ignore']=0
-report['Found_in_temp_struct']=0
-report['in_repo_and_ignore']=0
-report['Found_in_all']=0
-report['Added_to_ignore_files']=0
-report['Rejected_count']=0
-
-
 report_order=dict()
-report_order['Tot_files_in_repos']=1
-report_order['Tot_files_on_SD_dir']=2
-report_order['Found_in_repos']=3
-report_order['Found_in_repos_resized']=4
-report_order['Files in Temp structure']=5
-report_order['Found_in_ignore']=6
-report_order['Found_in_temp_struct']=7
-report_order['in_repo_and_ignore']=8
-report_order['Found_in_all']=9
-report_order['Added_to_ignore_files']=10   
-report_order['Rejected_count']=11
+report, report_order = common_report_defs()
+
+
 
 #---------------------------------------------------------------------------------------------------------------
 # Get the directory names and files_to_ignore_path
