@@ -5,9 +5,12 @@
 # from reports import report_on_photos
 
 
-def report_on_photos(report, report_order, file_count_in_repo):
-
-
+def report_on_photos(report, report_order, file_count_in_repo=None ):
+    
+    if file_count_in_repo is None :
+        # file_count_in_repo = {} 
+        # file_count_in_repo['dummy_dir']= 99999
+        file_count_in_repo = {"dummy_dir": 9999}
 
     fmt_str_1 = "{:<35} {:>6}"
     
@@ -48,7 +51,13 @@ if __name__ == '__main__':
     report_order['Found_in_both']=5
     report_order['Added_to_temp_struct']=6     
     report_order['Rejected_count']=7
-
+    
+    file_count_in_repo=dict()
+    file_count_in_repo['dummy_dir1']=98989898
+    file_count_in_repo['dummy_dir2']=67676767
+    
+    print( "With defined argument")
     report_on_photos(report, report_order, file_count_in_repo)
     
-
+    print( "With NO argument")
+    report_on_photos(report, report_order)
