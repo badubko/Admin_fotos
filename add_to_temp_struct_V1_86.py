@@ -1,7 +1,7 @@
 #! /usr/bin/python3.12
 
-# add_to_temp_struct_V1_8
-# Version 1_8
+# add_to_temp_struct_V1_86
+# Version 1_86
 
 import shutil
 import os
@@ -9,7 +9,7 @@ import re
 import subprocess
 
 from Libraries.handle_files_to_ignore_V1_0 import   read_from_files_to_ignore, description_of_files_to_ignore
-from Libraries.reports_V1_8 import report_on_photos
+from Libraries.reports_V1_86 import common_report_defs, report_on_photos
 from Libraries.define_dirs_V1_4 import define_dirs
 
 from Libraries.common_general_functions_V1_8 import *
@@ -83,28 +83,11 @@ sd_full_path_list=dict()
 
 file_count_in_repo=dict()
 
+#---------------------------------------------------------------------------------------------------------------
+# Get the initialization of counters and the report order of the counters 
 report=dict()
-
-report['Tot_files_in_repos']=0
-report['Tot_files_on_SD_dir']=0
-report['Added_to_temp_struct']=0
-report['Added_to_temp_struct_resized']=0      
-report['Found_in_repo']=0
-report['Found_in_repo_resized']=0
-report['Found_in_ignore']=0
-report['Found_in_both']=0
-report['Rejected_count']=0
-
 report_order=dict()
-report_order['Tot_files_in_repos']=1
-report_order['Tot_files_on_SD_dir']=2
-report_order['Found_in_repo']=3
-report_order['Found_in_repo_resized']=4
-report_order['Found_in_ignore']=5
-report_order['Found_in_both']=6
-report_order['Added_to_temp_struct']=7
-report_order['Added_to_temp_struct_resized']=8           
-report_order['Rejected_count']=9
+report, report_order = common_report_defs()
 
 # This should be checked if exists, its writable and empty
 #---------------------------------------------------------------------------------------------------------------
