@@ -14,6 +14,7 @@ def common_report_defs ():
     # Define regex patterns for matching
     temp_struct_pattern = re.compile(r'add_to_temp_struct')
     ignore_pattern = re.compile(r'add_to_files_to_ignore')
+    clean_files_to_ignore_pattern = re.compile(r'clean_files_to_ignore')
 
     # Use pattern matching (available in Python 3.10 and later)
     match True:
@@ -72,6 +73,20 @@ def common_report_defs ():
             report_order['Added_to_ignore_files']=10   
             report_order['Rejected_count']=11
         
+        
+        case _ if clean_files_to_ignore_pattern.search(prog_name):
+            report=dict()
+            report['Tot_files_in_repos']=0
+            report['Found_in_repos']=0
+            report['Total_lines_in_ignore']=0
+            report['Duplicated_in_ignore']=0
+        
+            report_order=dict()
+            report_order['Tot_files_in_repos']=1
+            report_order['Found_in_repos']=2
+            report['Total_lines_in_ignore']=3
+            report['Duplicated_in_ignore']=4
+        
         case _:
             print("No program name match")
             print("Create a copy of this file and renaming it as:")
@@ -79,7 +94,7 @@ def common_report_defs ():
             quit()
             
     return report, report_order
-
+  
 
 def report_on_photos(report, report_order, file_count_in_repo=None ):
     
