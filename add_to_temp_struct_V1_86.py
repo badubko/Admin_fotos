@@ -97,7 +97,7 @@ report, report_order = common_report_defs()
 # Get the directory names and files_to_ignore_path
 #---------------------------------------------------------------------------------------------------------------
 
-sd_full_dir, repos_to_search_paths, temp_struct_path, files_to_ignore_path=define_dirs()
+sd_full_dir, repos_to_search_paths, temp_struct_path, files_to_ignore_path, get_ctime_from_dir=define_dirs()
 
 if len(repos_to_search_paths) == 0:
     print ('No repos paths defined')
@@ -111,6 +111,7 @@ print()
 print(fmt_str_1.format('SD path:', sd_full_dir))
 print(fmt_str_1.format('Temp struct path:', temp_struct_path))
 print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
+print(fmt_str_1.format('Get create time from dir:', get_ctime_from_dir))
 
 print(fmt_str_1.format('Repos to search paths:', ' ') )
 for each_repo_name in repos_to_search_paths:
@@ -211,6 +212,7 @@ for sd_full_path_name in ( sd_full_path_list ):
             
             case [True,True]: 
                 report['Found_in_both']+=1 
+                # print ('In both:', sd_file_name)
             
             case _:
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
