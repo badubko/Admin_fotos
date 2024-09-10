@@ -3,7 +3,9 @@
 # -*- coding: utf-8 -*-
 
 def common_report_defs ():
-
+    import sys
+    import re
+    import os
     full_prog_name=sys.argv[0]
         
     # Get the full program path and extract only the program name

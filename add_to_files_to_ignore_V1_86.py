@@ -83,7 +83,7 @@ report, report_order = common_report_defs()
 # Get the directory names and files_to_ignore_path
 #---------------------------------------------------------------------------------------------------------------
 
-sd_full_dir, repos_to_search_paths , temp_struct_path, files_to_ignore_path=define_dirs()
+sd_full_dir, repos_to_search_paths , temp_struct_path, files_to_ignore_path, get_ctime_from_dir=define_dirs()
 
 if len(repos_to_search_paths) == 0:
     print ('No repos paths defined')
