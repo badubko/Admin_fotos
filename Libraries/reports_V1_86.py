@@ -79,13 +79,15 @@ def common_report_defs ():
             report['Tot_files_in_repos']=0
             report['Found_in_repos']=0
             report['Total_lines_in_ignore']=0
-            report['Duplicated_in_ignore']=0
+            report['Added_to_new_ignore']=0
+            report['Invalid_lines_count']=0
         
             report_order=dict()
             report_order['Tot_files_in_repos']=1
             report_order['Found_in_repos']=2
-            report['Total_lines_in_ignore']=3
-            report['Duplicated_in_ignore']=4
+            report_order['Total_lines_in_ignore']=3
+            report_order['Added_to_new_ignore']=4
+            report_order['Invalid_lines_count']=5
         
         case _:
             print("No program name match")
