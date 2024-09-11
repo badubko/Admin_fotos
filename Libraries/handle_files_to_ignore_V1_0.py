@@ -41,6 +41,31 @@ def description_of_files_to_ignore():
     """
     pass
 #---------------------------------------------------------------------------------------------------------------    
+#---------------------------------------------------------------------------------------------------------------    
+def read_raw_lines_from_files_to_ignore(file_path):
+    import os
+    raw_lines=()
+    
+    if not os.path.exists(file_path):
+        print("Error: File does not exist.", file_path)
+        quit()
+      
+    try:
+        with open(file_path, 'r') as file_to_read:
+            lines = file_to_read.readlines()
+            
+            if not lines:
+                print("files_to_ignore is empty:", file_path)
+                print("Nothing to clean here...")
+                quit()
+                
+    except Exception as e:
+        print("Error:", e)
+        
+    finally:
+        return lines 
+    
+#---------------------------------------------------------------------------------------------------------------    
 import os
 def read_from_files_to_ignore(file_path):
 
@@ -114,7 +139,7 @@ def sort_lines_by_first_field(array_of_lines):
     return sorted_array
        
 #---------------------------------------------------------------------------------------------------------------
-def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_dir , temp_struct_path, repos_full_paths):
+def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_dir=None, temp_struct_path=None, repos_full_paths=None, sort_lines=True):
      """
     Append lines from array_of_lines to the file specified by file_path.
 
@@ -158,10 +183,13 @@ def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_d
             file.write(separator)
             
             if len(array_of_lines_to_write) == 0:
-                file.write("No lines were found to write to files_to_ignore...\n")
+                file.write("# No lines were found to write to files_to_ignore...\n")
                 return None
             
-            sorted_array_of_lines_to_write= sort_lines_by_first_field(array_of_lines_to_write)
+            if sort_lines == True:
+                sorted_array_of_lines_to_write= sort_lines_by_first_field(array_of_lines_to_write)
+            else:
+                sorted_array_of_lines_to_write=array_of_lines_to_write
             
             for line in sorted_array_of_lines_to_write:
                 file.write(line + '\n')
