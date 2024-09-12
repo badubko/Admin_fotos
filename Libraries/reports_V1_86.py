@@ -79,6 +79,7 @@ def common_report_defs ():
             report['Tot_files_in_repos']=0
             report['Found_in_repos']=0
             report['Total_lines_in_ignore']=0
+            report['Total_comment_lines']=0
             report['Added_to_new_ignore']=0
             report['Invalid_lines_count']=0
         
@@ -86,12 +87,13 @@ def common_report_defs ():
             report_order['Tot_files_in_repos']=1
             report_order['Found_in_repos']=2
             report_order['Total_lines_in_ignore']=3
-            report_order['Added_to_new_ignore']=4
-            report_order['Invalid_lines_count']=5
+            report_order['Total_comment_lines']=4
+            report_order['Added_to_new_ignore']=5
+            report_order['Invalid_lines_count']=6
         
         case _:
             print("No program name match")
-            print("Create a copy of this file and renaming it as:")
+            print("Create a copy of this file renaming it as:")
             print("add_to_temp_struct_fake.py or add_to_files_to_ignore_fake.py")
             quit()
             
