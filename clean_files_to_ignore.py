@@ -73,6 +73,9 @@ report, report_order = common_report_defs()
 
 
 #---------------------------------------------------------------------------------------------------------------
+# Get the needed directory paths 
+# In this program, only repos_to_search_paths  and files_to_ignore_path are relevant.
+# The other defs are kept only to reuse the config file
 sd_full_dir, repos_to_search_paths, temp_struct_path, files_to_ignore_path, get_ctime_from_dir=define_dirs()
 
 if len(repos_to_search_paths) == 0:
@@ -111,7 +114,8 @@ report['Tot_files_in_repos']=len(repo_full_path_list)
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)    
     
 #---------------------------------------------------------------------------------------------------------------
-
+# Now read all the lines in files to ignore.
+# 
 raw_lines=read_raw_lines_from_files_to_ignore(files_to_ignore_path)
 report['Total_lines_in_ignore']= len(raw_lines)
 
@@ -122,6 +126,7 @@ report['Total_lines_in_ignore']= len(raw_lines)
     # print ( each_line )
     
 # print ('Total Lines in ignore:', len(raw_lines), tot_lines )
+
 lines_to_write_to_log=[]
 lines_to_write_to_new_files_to_ignore=[]
 
@@ -130,9 +135,10 @@ for each_line in raw_lines:
     found_in_repo=False
     
     line = each_line.strip()
+    # Comment lines should be kept "as is" and written directly to the "clean version" of files_to_ignore 
     if line.startswith("#"):
             lines_to_write_to_new_files_to_ignore.append(line)
-            
+            report['Total_comment_lines']+=1
             report['Added_to_new_ignore']+=1
             continue
         
@@ -149,6 +155,10 @@ for each_line in raw_lines:
             ext = ext.lower()
             file_name=base+ext
             file_size_int=int(file_size)
+            
+            # Check if file is present in the repositories
+            # If found the line containing it should not be in files_to_ignore, so write it to the log file
+            # If not found, that's OK so the line should be copied to the "clean version" 
             found_in_repo, resized_in_repo = search_in_dictionary (repo_full_path_dict,None, file_name, file_creation_date, file_size_int )
             if  found_in_repo == True:
                 lines_to_write_to_log.append(line)
