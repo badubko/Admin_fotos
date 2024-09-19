@@ -81,6 +81,7 @@ def common_report_defs ():
             report['Total_lines_in_ignore']=0
             report['Total_comment_lines']=0
             report['Added_to_new_ignore']=0
+            report['Lines_added_to_log']=0
             report['Invalid_lines_count']=0
         
             report_order=dict()
@@ -89,7 +90,8 @@ def common_report_defs ():
             report_order['Total_lines_in_ignore']=3
             report_order['Total_comment_lines']=4
             report_order['Added_to_new_ignore']=5
-            report_order['Invalid_lines_count']=6
+            report_order['Lines_added_to_log']=6
+            report_order['Invalid_lines_count']=7
         
         case _:
             print("No program name match")
