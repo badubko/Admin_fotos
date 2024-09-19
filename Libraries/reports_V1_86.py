@@ -1,6 +1,9 @@
 #! /usr/bin/python3.12
 
 # -*- coding: utf-8 -*-
+# For the next version, it is not needed to use an auxiliary dictionary
+# "report_order"
+# as the elements of a dictionary are stored in the insert order.
 
 def common_report_defs ():
     import sys
@@ -123,6 +126,7 @@ def report_on_photos(report, report_order, file_count_in_repo=None ):
     
     # Print each item in the sorted list
     for key, value in sorted_report:
+    # for key, value in report.items():   # For the next version w/o the lambda ....
          print(fmt_str_1.format(key+":", value))
       
 #---------------------------------------------------------------------------------------------------        
@@ -145,8 +149,10 @@ if __name__ == '__main__':
      
     prog_name = os.path.basename(sys.argv[0])
     
+    
     temp_struct_pattern = re.compile(r'add_to_temp_struct')
     ignore_pattern = re.compile(r'add_to_files_to_ignore')
+    clean_files_to_ignore_pattern = re.compile(r'clean_files_to_ignore')
     match True:
         case _ if temp_struct_pattern.search(prog_name):
 
@@ -174,15 +180,23 @@ if __name__ == '__main__':
             report['Found_in_all']=999
             report['Added_to_ignore_files']=91011
             report['Rejected_count']=91012
-    
+        
+        case _ if clean_files_to_ignore_pattern.search(prog_name):
+            report['Tot_files_in_repos']=811
+            report['Found_in_repos']=812
+            report['Total_lines_in_ignore']=813
+            report['Total_comment_lines']=814
+            report['Added_to_new_ignore']=815
+            report['Lines_added_to_log']=816
+            report['Invalid_lines_count']=817
     
     file_count_in_repo=dict()
     file_count_in_repo['dummy_dir1']=98989898
     file_count_in_repo['dummy_dir2']=67676767
     
     
-    print( "With defined argument")
+    print( "\nWith defined argument")
     report_on_photos(report, report_order, file_count_in_repo)
     
-    print( "With NO argument")
+    print( "\nWith NO argument")
     report_on_photos(report, report_order)
