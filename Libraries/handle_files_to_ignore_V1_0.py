@@ -139,7 +139,7 @@ def sort_lines_by_first_field(array_of_lines):
     return sorted_array
        
 #---------------------------------------------------------------------------------------------------------------
-def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_dir=None, temp_struct_path=None, repos_full_paths=None, sort_lines=True):
+def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_dir, temp_struct_path, repos_full_paths=None, sort_lines=True):
      """
     Append lines from array_of_lines to the file specified by file_path.
 
@@ -199,6 +199,36 @@ def write_lines_to_files_to_ignore(file_path, array_of_lines_to_write, sd_full_d
         print("Error:", e)
         quit()    
      return None        
+     
+#---------------------------------------------------------------------------------------------------------------
+def create_name_for_log (full_path):
+
+    from pathlib import Path
+    from datetime import datetime
+    current_datetime = datetime.now()
+    # formatted_datetime = current_datetime.strftime("%Y%m%d_%H%M%S")
+    formatted_datetime = current_datetime.strftime("%Y%m%d")   
+    new_name=formatted_datetime+"_cleaned_files_from_ignore.log" 
+    
+    my_path= Path(full_path).parent
+    full_new_path=my_path / new_name
+
+    return full_new_path
+
+#---------------------------------------------------------------------------------------------------------------
+def create_name_for_ignore (full_path):
+
+    from pathlib import Path
+    from datetime import datetime
+    current_datetime = datetime.now()
+    # formatted_datetime = current_datetime.strftime("%Y%m%d_%H%M%S")
+    formatted_datetime = current_datetime.strftime("%Y%m%d")   
+    new_name=formatted_datetime+"_files_to_ignore_clean.csv" 
+    
+    my_path= Path(full_path).parent
+    full_new_path=my_path / new_name
+
+    return full_new_path
 
 # #---------------------------------------------------------------------------------------------------------------
 # Here comes the main... only to test this functions
@@ -230,12 +260,18 @@ if __name__ == '__main__':
     temp_struct_path='/samba/public-q/Photos/Test_New/Estr_temp'
 
     files_to_ignore_path = "/samba/public-q/Photos/Test_New/files_to_ignore_V1.0.csv"
+    
+    new_name=create_name_for_log(files_to_ignore_path)
+    print (new_name)
+    
+        
 #----------------------------------------------------------------------------------------------------------------
 #    print (description_of_files_to_ignore.__doc__)  
     
     if len(sys.argv) < 2:
         print ("Provide a filename.csv as an argument")
         quit()
+
     
     ignore_files_size_dict1, ignore_files_creat_date_dict1 =  read_from_files_to_ignore(sys.argv[1])
 
@@ -248,6 +284,7 @@ if __name__ == '__main__':
     array_of_lines = ['Line 1', 'Line 2', 'Line 3']
     # array_of_lines = []
     path="/samba/public-q/Photos/Test_New/kaka.csv" 
+    
     write_lines_to_files_to_ignore(path,array_of_lines, sd_full_dir , temp_struct_path, repos_to_search_paths)
     
-   
+    # write_lines_to_files_to_ignore(path,array_of_lines, sd_full_dir , temp_struct_path, repos_to_search_paths)
