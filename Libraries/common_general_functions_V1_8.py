@@ -191,4 +191,22 @@ def search_in_files_to_ignore( ignore_files_creat_date_dict, ignore_files_size_d
         else:
             return False    # No such file name is present in the files_to_ignore listing
                                        # found_in_files_to_ignore= False
+
+#---------------------------------------------------------------------------------------------------------------    
+def get_deep_size(obj, seen=None):
+    """Recursively calculates the size of the object in bytes."""
+    size = sys.getsizeof(obj)
+    if seen is None:
+        seen = set()
     
+    obj_id = id(obj)
+    if obj_id in seen:
+        return 0  # Prevent double-counting
+    seen.add(obj_id)
+
+    if isinstance(obj, dict):
+        size += sum(get_deep_size(k, seen) + get_deep_size(v, seen) for k, v in obj.items())
+    elif isinstance(obj, (list, tuple, set)):
+        size += sum(get_deep_size(i, seen) for i in obj)
+    
+    return size
