@@ -163,6 +163,7 @@ for each_line in raw_lines:
             if  found_in_repo == True:
                 lines_to_write_to_log.append(line)
                 report['Found_in_repos']+=1
+                report['Lines_added_to_log']+=1
             else:
                 lines_to_write_to_new_files_to_ignore.append(line)
                 report['Added_to_new_ignore']+=1
