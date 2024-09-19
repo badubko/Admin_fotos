@@ -112,12 +112,21 @@ report['Tot_files_in_repos']=len(repo_full_path_list)
 
 
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)    
+
+repo_tot_size_bytes = get_deep_size(repo_full_path_dict)
+
+print ("Total size of repository dict:", repo_tot_size_bytes," bytes")
+
     
 #---------------------------------------------------------------------------------------------------------------
 # Now read all the lines in files to ignore.
 # 
 raw_lines=read_raw_lines_from_files_to_ignore(files_to_ignore_path)
 report['Total_lines_in_ignore']= len(raw_lines)
+
+ignore_tot_size_bytes=get_deep_size(raw_lines)
+print ("Total size of ignore:", ignore_tot_size_bytes," bytes")
+
 
 # tot_lines=0
 
@@ -145,7 +154,6 @@ for each_line in raw_lines:
     else:
             fields = line.split(":")
             if len(fields) != 3:
-                print ( line )
                 report['Invalid_lines_count']+=1
                     # print("Error: Invalid line format. Skipping line:", line)
                 continue
@@ -169,6 +177,10 @@ for each_line in raw_lines:
                 report['Added_to_new_ignore']+=1
                 
 
+new_name_for_log=create_name_for_log(files_to_ignore_path)
+write_lines_to_files_to_ignore(new_name_for_log, lines_to_write_to_log, 'Ignored', 'Ignored', repos_to_search_paths, False)
 
+new_name_for_ignore= create_name_for_ignore(files_to_ignore_path)
+write_lines_to_files_to_ignore(new_name_for_ignore, lines_to_write_to_new_files_to_ignore, 'Ignored', 'Ignored', repos_to_search_paths, False)
 
 report_on_photos(report, report_order, file_count_in_repo)
