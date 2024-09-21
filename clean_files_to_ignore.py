@@ -113,9 +113,9 @@ report['Tot_files_in_repos']=len(repo_full_path_list)
 
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)    
 
-repo_tot_size_bytes = get_deep_size(repo_full_path_dict)
+# repo_tot_size_bytes = get_deep_size(repo_full_path_dict)
 
-print ("Total size of repository dict:", repo_tot_size_bytes," bytes")
+# print ("Total size of repository dict:", repo_tot_size_bytes," bytes")
 
     
 #---------------------------------------------------------------------------------------------------------------
@@ -124,8 +124,8 @@ print ("Total size of repository dict:", repo_tot_size_bytes," bytes")
 raw_lines=read_raw_lines_from_files_to_ignore(files_to_ignore_path)
 report['Total_lines_in_ignore']= len(raw_lines)
 
-ignore_tot_size_bytes=get_deep_size(raw_lines)
-print ("Total size of ignore:", ignore_tot_size_bytes," bytes")
+# ignore_tot_size_bytes=get_deep_size(raw_lines)
+# print ("Total size of ignore:", ignore_tot_size_bytes," bytes")
 
 
 # tot_lines=0
