@@ -74,9 +74,18 @@ lines_to_add_in_ignore_files=[]
 #---------------------------------------------------------------------------------------------------------------
 # Get the initialization of counters and the report order of the counters 
 report=dict()
+report['Added_to_ignore_files']=0
+report['Found_in_all']=0 
+report['Found_in_ignore']=0
+report['Found_in_repos']=0
+report['Found_in_repos_resized']=0
+report['Found_in_temp_struct']=0
+report['in_repo_and_ignore']=0              
+report['Rejected_count']=0
+
+
 report_order=dict()
 report, report_order = common_report_defs()
-
 
 
 #---------------------------------------------------------------------------------------------------------------

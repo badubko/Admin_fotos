@@ -84,8 +84,18 @@ sd_full_path_list=dict()
 file_count_in_repo=dict()
 
 #---------------------------------------------------------------------------------------------------------------
-# Get the initialization of counters and the report order of the counters 
+# Initialize report counters 
 report=dict()
+
+report['Rejected_count']=0
+report['Added_to_temp_struct']=0   
+report['Added_to_temp_struct_resized']=0
+report['Found_in_repo_resized']=0
+report['Found_in_repo']=0
+report['Found_in_ignore']=0 
+report['Found_in_both']=0 
+
+# Get the initialization of counters and the report order of the counters 
 report_order=dict()
 report, report_order = common_report_defs()
 
