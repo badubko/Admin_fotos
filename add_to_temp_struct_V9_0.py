@@ -1,7 +1,7 @@
 #! /usr/bin/python3.12
 
 # add_to_temp_struct_V1_86
-# Version 1_86
+# Version 9_0
 
 import shutil
 import os
@@ -13,6 +13,8 @@ from Libraries.reports_V1_86 import common_report_defs, report_on_photos
 from Libraries.define_dirs_V1_4 import define_dirs
 
 from Libraries.common_general_functions_V1_8 import *
+
+global ignore_resized
 
 # This variant doesn't use an auxiliary dictionary for counting the homonimous names
 # This variant finds the files in the directories 
@@ -122,12 +124,14 @@ print(fmt_str_1.format('SD path:', sd_full_dir))
 print(fmt_str_1.format('Temp struct path:', temp_struct_path))
 print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
 print(fmt_str_1.format('Get create time from dir:', get_ctime_from_dir))
+print(fmt_str_1.format('Ignore resized flag:', ignore resized))
 
 print(fmt_str_1.format('Repos to search paths:', ' ') )
 for each_repo_name in repos_to_search_paths:
     print(fmt_str_2.format('  ', each_repo_name))
 #---------------------------------------------------------------------------------------------------------------
 # This funct will quit if temporary structure dir is not empty  
+
 quit_if_dir_not_empty(temp_struct_path)
 
 #---------------------------------------------------------------------------------------------------------------
@@ -189,7 +193,7 @@ for sd_full_path_name in ( sd_full_path_list ):
         sd_file_size=get_file_size(sd_full_path_name)
         
         if sd_file_size == 0:
-            print ('in 2: ', sd_full_path_name , sd_file_creat_date, reject_file,sd_file_size, "\n")   
+            print ('File size 0; Skipped: ', sd_full_path_name , sd_file_creat_date, reject_file,sd_file_size, "\n")   
             continue
         #---------------------------------------------------------------------------------------------------------------
         # First: search for this file in the repository

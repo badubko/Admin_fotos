@@ -2,7 +2,7 @@
 
 # -*- coding: utf-8 -*-
 #
-#  add_to_ignore_files_V1.82.py
+#  add_to_ignore_files_V9_0.py
 #  
 #  Copyright 2024 Basilio Dubko <badubko@gmail.com>
 #  
@@ -51,6 +51,7 @@ from Libraries.define_dirs_V1_4 import define_dirs
 global sd_full_dir
 global repo_full_path
 global temp_struct_path
+global ignore_resized
 
     
 
@@ -106,6 +107,8 @@ print()
 print(fmt_str_1.format('SD path:', sd_full_dir))
 print(fmt_str_1.format('Temp struct path:', temp_struct_path))
 print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
+print(fmt_str_1.format('Get create time from dir:', get_ctime_from_dir))
+print(fmt_str_1.format('Ignore resized flag:', ignore resized))
 
 print(fmt_str_1.format('Repos to search paths:', ' ') )
 for each_repo_name in repos_to_search_paths:
@@ -206,7 +209,7 @@ for sd_full_path_name in ( sd_full_path_list ):
         # print ( "Found in ignore:", found_in_files_to_ignore, sd_file_name)
 
         match (found_in_repo, found_in_temp_struct, found_in_files_to_ignore):
-            case [False,False,False]:   #OK
+            case [False,False,False]:   #   0  OK
                report['Added_to_ignore_files']+=1
                
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
@@ -215,13 +218,13 @@ for sd_full_path_name in ( sd_full_path_list ):
                line_to_add=sd_file_name+ ':'+ str(sd_file_size) +':'+ sd_file_creat_date
                lines_to_add_in_ignore_files.append(line_to_add)
 
-            case (False, False, True):  # OK  Found  in ignore
+            case (False, False, True):  # 1  OK  Found  in ignore
                report['Found_in_ignore']+=1
 
-            case (False, True, False):   # OK Found in temp struct 
+            case (False, True, False):   # 2  OK Found in temp struct 
                report['Found_in_temp_struct']+=1
             
-            case (True, False, False):  #OK
+            case (True, False, False):  # 4  OK
                 if resized_in_repo == False:
                     report['Found_in_repos']+=1     
                 else:
@@ -230,7 +233,7 @@ for sd_full_path_name in ( sd_full_path_list ):
                     line_to_add=sd_file_name+ ':'+ str(sd_file_size) +':'+ sd_file_creat_date
                     lines_to_add_in_ignore_files.append(line_to_add)   
             
-            case (True, True, False):     # OK 
+            case (True, True, False):     # 6  OK 
                 if resized_in_repo == True:  # Found in repo as resized; want to keep a copy of what was found on SD
                     report['Found_in_repos_resized']+=1
                     report['Found_in_temp_struct']+=1
@@ -238,15 +241,15 @@ for sd_full_path_name in ( sd_full_path_list ):
                     report['Found_in_repos']+=1
                     report['Found_in_temp_struct']+=1
             
-            case ( True , False, True ): #  OK
-               report['in_repo_and_ignore']+=1    #  found un repo and in ignore... -> Inconsistent 
+            case ( True , False, True ): #  5 OK
+               report['in_repo_and_ignore']+=1    #  found in repo and in ignore... -> Inconsistent 
                                 
                  
-            case  ( True , True, True ): # OK
+            case  ( True , True, True ): # 7  OK
                 report['Found_in_all']+=1       # Inconsistent. Should never happen...
 
 
-        continue  # Not needed but kind of nice for closing the for loop...
+       # continue  # Not needed but kind of nice for closing the for loop...
 
 
 
