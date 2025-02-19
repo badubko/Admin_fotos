@@ -178,6 +178,15 @@ for sd_full_path_name in ( sd_full_path_list ):
 #        counter=0
         sd_file_name=os.path.basename( sd_full_path_name)
      
+        # For file in sd card, get file size, and if zero  skip the file
+        sd_file_size=get_file_size(sd_full_path_name)
+        
+        if sd_file_size == 0:
+            print ('File size 0; Skipped: ', sd_full_path_name , sd_file_creat_date, reject_file,sd_file_size, "\n")
+            report['Rejected_count']+=1   
+            continue
+
+
 #        key=sd_file_name+';'+str(counter)
         # print ( sd_file_name , key)
         # For file in sd card, get creation date as it would be needed in any case
@@ -189,12 +198,7 @@ for sd_full_path_name in ( sd_full_path_list ):
             report['Rejected_count']+=1
             continue
         
-        # For file in sd card, get file size, and if zero  skip the file
-        sd_file_size=get_file_size(sd_full_path_name)
-        
-        if sd_file_size == 0:
-            print ('File size 0; Skipped: ', sd_full_path_name , sd_file_creat_date, reject_file,sd_file_size, "\n")   
-            continue
+
         #---------------------------------------------------------------------------------------------------------------
         # First: search for this file in the repository
         found_in_repo, resized=search_in_dictionary (repo_full_path_dict, sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size )
@@ -213,18 +217,20 @@ for sd_full_path_name in ( sd_full_path_list ):
                 report['Added_to_temp_struct']+=1       
             
             case [True,False]: 
+                # If found in temp struct ( could be resized as possibly the file was rotated and or cropped or modified in some other way...)
                 # print ("Found       ", sd_full_path_name, sd_file_creat_date, resized)
+                
+                report['Found_in_repo']+=1
                 if resized == True:
-                    copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
-                    report['Added_to_temp_struct_resized']+=1
+                    # copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
+                    # report['Added_to_temp_struct_resized']+=1
                     report['Found_in_repo_resized']+=1
-                else:
-                    report['Found_in_repo']+=1
             
             case [False,True]: 
                 report['Found_in_ignore']+=1 
             
             case [True,True]: 
+                report['Found_in_repo']+=1
                 report['Found_in_both']+=1 
                 # print ('In both:', sd_file_name)
             

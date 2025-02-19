@@ -183,7 +183,13 @@ def search_in_files_to_ignore( ignore_files_creat_date_dict, ignore_files_size_d
             while ignore_key in  ignore_files_creat_date_dict:
                 # print( 'Key: ',  ignore_key, 'Size: ', ignore_files_size_dict[ignore_key] , 'SD_size: ' , sd_file_size)
                 # print( 'Key: ',  ignore_key, 'CrD:x', ignore_files_creat_date_dict[ignore_key] , 'xSD_CrD:x' , sd_file_creat_date,'x')
-                if sd_file_creat_date == ignore_files_creat_date_dict[ignore_key] and sd_file_size == ignore_files_size_dict[ignore_key]:
+                
+                # Now we ignore the file size, as it should be "file size in SD = file size in files_to_ignore" because
+                # when we add this file we take the file size from the SD.
+                
+                # if sd_file_creat_date == ignore_files_creat_date_dict[ignore_key] and sd_file_size == ignore_files_size_dict[ignore_key]:
+                
+                if sd_file_creat_date == ignore_files_creat_date_dict[ignore_key] :
                     # found_in_files_to_ignore=True
                     
                     # print ( "Found in ignore:", found_in_files_to_ignore, sd_file_name, ignore_files_size_dict[ignore_key])
