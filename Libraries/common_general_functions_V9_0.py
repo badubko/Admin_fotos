@@ -114,7 +114,7 @@ def insert_into_dictionary(full_path_list):
     return full_path_dict
 
 #---------------------------------------------------------------------------------------------------------------
-def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size ):
+def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_file_creat_date, sd_file_size,ignore_resized=True ):
        # First: search for this file in the dictionary. 
        #Could be used either on the central repository or the temp_structure
         
@@ -144,14 +144,20 @@ def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_fil
                   # print (full_path_dict[local_key] , repo_file_creat_date,repo_file_size) 
                   # print (sd_file_name,  "SD:", sd_file_size , "Repo:",  repo_file_size)
                   if sd_file_creat_date == repo_file_creat_date: 
-                      if sd_file_size == repo_file_size:
+                    if ignore_resized=False
+                        if sd_file_size == repo_file_size:
+                            found_in_repo=True
+                            resized= False
+                            return found_in_repo, resized     
+                        else:
+                            found_in_repo=True     #<<<-------
+                            resized = True
+                            return found_in_repo, resized  
+                    else:
                          found_in_repo=True
                          resized= False
                          return found_in_repo, resized     
-                      else:
-                         found_in_repo=True     #<<<-------
-                         resized = True
-                         return found_in_repo, resized  
+                        
                   else:
                      local_counter+=1
                      local_key=sd_file_name+';'+str(local_counter)
