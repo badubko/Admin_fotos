@@ -144,7 +144,7 @@ def search_in_dictionary (full_path_dict,sd_full_path_name, sd_file_name, sd_fil
                   # print (full_path_dict[local_key] , repo_file_creat_date,repo_file_size) 
                   # print (sd_file_name,  "SD:", sd_file_size , "Repo:",  repo_file_size)
                   if sd_file_creat_date == repo_file_creat_date: 
-                    if ignore_resized=False
+                    if ignore_resized == False :
                         if sd_file_size == repo_file_size:
                             found_in_repo=True
                             resized= False
