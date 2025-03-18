@@ -11,19 +11,27 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
     # Define patterns for date formats
     date_patterns = [
         r'(\d{4})[\-_]?(\d{2})[\-_]?(\d{2})',  # YYYY-MM-DD, YYYY_MM_DD, YYYYMMDD
+        # r'(\d{4})[\-_]?([01]\d)[\-_]?(\d{2})',  # YYYY-MM-DD, YYYY_MM_DD, YYYYMMDD
+        #  r'\b(\d{4})[\-_]?([01]\d)[\-_]?([0-3]\d)\b'  
     ]
     
     
     # Search for date patterns in the file name
+    # 
     for pattern in date_patterns:
         match = re.search(pattern, file_name)
-        if match:
+        
+        if match: # Check if the date makes sense, ie, month is 1 to 12
             year, month, day = match.groups()
+            if not (1 <= int(month) <= 12 and 1 <= int(day) <= 31):
+                continue  # Skip invalid matches and try to get a valid date from the file itself
+            
             reject_file=False
             return f"{year}-{month.zfill(2)}-{day.zfill(2)}", reject_file
+
     
     # NO date string found in name, let's see if we can get if from file
-    #Define which type of files are going to be analized with exiftool
+    # Define which type of files are going to be analized with exiftool
     
     # Types to be checked later to verify what happens with exiftool
     
@@ -107,9 +115,9 @@ if __name__ == '__main__':
     file_size=get_file_size(full_path_name)
     
     print('Test with exiftool')
-    print (full_path_name,creation_date, file_size,reject)
+    print (full_path_name,creation_date, file_size,"Reject: ",reject)
     
        
     print('Test from dir')
     creation_date, reject= get_date_from_file(full_path_name, file_name, True)
-    print (full_path_name,creation_date, reject)
+    print (full_path_name,creation_date, "Reject: ", reject)

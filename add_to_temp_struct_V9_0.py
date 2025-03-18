@@ -12,7 +12,7 @@ from Libraries.handle_files_to_ignore_V1_0 import   read_from_files_to_ignore, d
 from Libraries.reports_V1_86 import common_report_defs, report_on_photos
 from Libraries.define_dirs_V1_4 import define_dirs
 
-from Libraries.common_general_functions_V1_8 import *
+from Libraries.common_general_functions_V9_0 import *
 
 global ignore_resized
 
@@ -87,19 +87,23 @@ file_count_in_repo=dict()
 
 #---------------------------------------------------------------------------------------------------------------
 # Initialize report counters 
-report=dict()
+report_1=dict()
+report_2=dict()
 
-report['Rejected_count']=0
-report['Added_to_temp_struct']=0   
-report['Added_to_temp_struct_resized']=0
-report['Found_in_repo_resized']=0
-report['Found_in_repo']=0
-report['Found_in_ignore']=0 
-report['Found_in_both']=0 
+# No need for this. They will be initialized by the function below.
+# Next step: delete all this..
 
-# Get the initialization of counters and the report order of the counters 
-report_order=dict()
-report, report_order = common_report_defs()
+# report['Rejected_count']=0
+# report['Added_to_temp_struct']=0   
+# report['Added_to_temp_struct_resized']=0
+# report['Found_in_repo_resized']=0
+# report['Found_in_repo']=0
+# report['Found_in_ignore']=0 
+# report['Found_in_both']=0 
+
+# Get the initialization of counters for report_1 (main) and report_2 ("the secondary") 
+# report_order=dict()
+report_1, report_2 = common_report_defs()
 
 # This should be checked if exists, its writable and empty
 #---------------------------------------------------------------------------------------------------------------
@@ -109,7 +113,7 @@ report, report_order = common_report_defs()
 # Get the directory names and files_to_ignore_path
 #---------------------------------------------------------------------------------------------------------------
 
-sd_full_dir, repos_to_search_paths, temp_struct_path, files_to_ignore_path, get_ctime_from_dir=define_dirs()
+sd_full_dir, repos_to_search_paths, temp_struct_path, files_to_ignore_path, get_ctime_from_dir, ignore_resized=define_dirs()
 
 if len(repos_to_search_paths) == 0:
     print ('No repos paths defined')
@@ -124,7 +128,7 @@ print(fmt_str_1.format('SD path:', sd_full_dir))
 print(fmt_str_1.format('Temp struct path:', temp_struct_path))
 print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
 print(fmt_str_1.format('Get create time from dir:', get_ctime_from_dir))
-print(fmt_str_1.format('Ignore resized flag:', ignore resized))
+print(fmt_str_1.format('Ignore resized flag:', ignore_resized) )
 
 print(fmt_str_1.format('Repos to search paths:', ' ') )
 for each_repo_name in repos_to_search_paths:
@@ -134,6 +138,8 @@ for each_repo_name in repos_to_search_paths:
 
 quit_if_dir_not_empty(temp_struct_path)
 
+# To add later: if temp struct doesn't exist, then create it
+
 #---------------------------------------------------------------------------------------------------------------
 # If SD dir is empty, nothing to do here...
 check_if_dir_exists(sd_full_dir)
@@ -142,13 +148,13 @@ quit_if_empty(sd_full_dir)
 # Get the list of files from the SD card to check against the repository
 
 sd_full_path_list=list_files(sd_full_dir)
-report['Tot_files_on_SD_dir']=len(sd_full_path_list)
+report_1['Tot_files_on_SD_dir']=len(sd_full_path_list)
 
 #---------------------------------------------------------------------------------------------------------------
 
 repo_full_path_list, file_count_in_repo= get_file_list_from_multiple_repos(repos_to_search_paths)
 
-report['Tot_files_in_repos']=len(repo_full_path_list)  
+report_1['Tot_files_in_repos']=len(repo_full_path_list)  
 
 # Now insert the repository files in a dictionary using "file_name;N" as the key
 # where N is a consecutive number starting from 0 and increasing as homonimous 
@@ -182,8 +188,9 @@ for sd_full_path_name in ( sd_full_path_list ):
         sd_file_size=get_file_size(sd_full_path_name)
         
         if sd_file_size == 0:
-            print ('File size 0; Skipped: ', sd_full_path_name , sd_file_creat_date, reject_file,sd_file_size, "\n")
-            report['Rejected_count']+=1   
+            # print ('File size 0; Skipped: ', sd_full_path_name , sd_file_creat_date, reject_file,sd_file_size, "\n")
+            print ('File size 0; Skipped: ', sd_full_path_name ,  "\n")
+            report_1['Rejected_count']+=1   
             continue
 
 
@@ -195,7 +202,7 @@ for sd_full_path_name in ( sd_full_path_list ):
         # print ('in 1: ', sd_full_path_name , sd_file_creat_date, reject_file,"\n")   
         
         if reject_file== 'True':
-            report['Rejected_count']+=1
+            report_1['Rejected_count']+=1
             continue
         
 
