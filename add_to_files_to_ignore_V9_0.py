@@ -41,19 +41,18 @@ import sys
 from datetime import datetime
 
 from Libraries.handle_files_to_ignore_V1_0 import   read_from_files_to_ignore, write_lines_to_files_to_ignore, description_of_files_to_ignore
-from Libraries.reports_V1_86 import common_report_defs,  report_on_photos
-from Libraries.common_general_functions_V1_8 import *
+from Libraries.reports_V9_0 import common_report_defs,  report_on_photos
 from Libraries.define_dirs_V1_4 import define_dirs
+from Libraries.common_general_functions_V9_0 import *
 
+global ignore_resized
 #---------------------------------------------------------------------------------------------------------------
 # MAIN
 #---------------------------------------------------------------------------------------------------------------   
 global sd_full_dir
 global repo_full_path
 global temp_struct_path
-global ignore_resized
 
-    
 
 
 # print (description_of_files_to_ignore.__doc__)    
@@ -73,27 +72,33 @@ file_count_in_repo=dict()
 lines_to_add_in_ignore_files=[]
 
 #---------------------------------------------------------------------------------------------------------------
-# Get the initialization of counters and the report order of the counters 
-report=dict()
-report['Added_to_ignore_files']=0
-report['Found_in_all']=0 
-report['Found_in_ignore']=0
-report['Found_in_repos']=0
-report['Found_in_repos_resized']=0
-report['Found_in_temp_struct']=0
-report['in_repo_and_ignore']=0              
-report['Rejected_count']=0
+# No need for this. They will be initialized by the function below.
+# Next step: delete all this..
+
+# # Get the initialization of counters and the report order of the counters 
+# report=dict()
+# report['Added_to_ignore_files']=0
+# report['Found_in_all']=0 
+# report['Found_in_ignore']=0
+# report['Found_in_repos']=0
+# report['Found_in_repos_resized']=0
+# report['Found_in_temp_struct']=0
+# report['in_repo_and_ignore']=0              
+# report['Rejected_count']=0
 
 
-report_order=dict()
-report, report_order = common_report_defs()
+# report_order=dict()
+# report, report_order = common_report_defs()
 
+report_1, report_2 = common_report_defs()
 
 #---------------------------------------------------------------------------------------------------------------
 # Get the directory names and files_to_ignore_path
 #---------------------------------------------------------------------------------------------------------------
 
-sd_full_dir, repos_to_search_paths , temp_struct_path, files_to_ignore_path, get_ctime_from_dir=define_dirs()
+# sd_full_dir, repos_to_search_paths , temp_struct_path, files_to_ignore_path, get_ctime_from_dir=define_dirs()
+sd_full_dir, repos_to_search_paths, temp_struct_path, files_to_ignore_path, get_ctime_from_dir, ignore_resized=define_dirs()
+
 
 if len(repos_to_search_paths) == 0:
     print ('No repos paths defined')
@@ -108,7 +113,7 @@ print(fmt_str_1.format('SD path:', sd_full_dir))
 print(fmt_str_1.format('Temp struct path:', temp_struct_path))
 print(fmt_str_1.format('Files to ignore:', files_to_ignore_path))
 print(fmt_str_1.format('Get create time from dir:', get_ctime_from_dir))
-print(fmt_str_1.format('Ignore resized flag:', ignore resized))
+print(fmt_str_1.format('Ignore resized flag:', ignore_resized))
 
 print(fmt_str_1.format('Repos to search paths:', ' ') )
 for each_repo_name in repos_to_search_paths:
@@ -126,7 +131,7 @@ quit_if_empty(sd_full_dir)
 # Get file list from SD card
 #
 sd_full_path_list=list_files(sd_full_dir)
-report['Tot_files_on_SD_dir']=len(sd_full_path_list)
+report_1['Tot_files_on_SD_dir']=len(sd_full_path_list)
 
 
 # print (sd_full_path_list)
@@ -138,7 +143,7 @@ report['Tot_files_on_SD_dir']=len(sd_full_path_list)
 repo_full_path_list, file_count_in_repo= get_file_list_from_multiple_repos(repos_to_search_paths)
 
 # print (repo_full_path_list)
-report['Tot_files_in_repos']=len(repo_full_path_list) 
+report_1['Tot_files_in_repos']=len(repo_full_path_list) 
 
 # Insert repo files in a dictionary
 repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
@@ -150,7 +155,7 @@ repo_full_path_dict=insert_into_dictionary(repo_full_path_list)
 check_if_dir_exists(temp_struct_path)
 
 temp_struct_full_path_list = list_files(temp_struct_path)
-report['Files in Temp structure']=len(temp_struct_full_path_list) 
+report_1['Files in Temp structure']=len(temp_struct_full_path_list) 
 
 #  Insert temp struct files in a dictionary
 temp_struct_full_path_list_dict=insert_into_dictionary(temp_struct_full_path_list)
@@ -191,7 +196,7 @@ for sd_full_path_name in ( sd_full_path_list ):
         # For file in sd card, get creation date as it would be needed in any case
         sd_file_creat_date, reject_file=get_date_from_file(sd_full_path_name, sd_file_name, get_ctime_from_dir)
         if reject_file== 'True':
-            report['Rejected_count']+=1
+            report_2['Rejected_count']+=1
             continue
         
         sd_file_size=get_file_size(sd_full_path_name)    
@@ -210,7 +215,7 @@ for sd_full_path_name in ( sd_full_path_list ):
 
         match (found_in_repo, found_in_temp_struct, found_in_files_to_ignore):
             case [False,False,False]:   #   0  OK
-               report['Added_to_ignore_files']+=1
+               report_1['Added_to_ignore_files']+=1
                
                # print ( "Repo:",  found_in_repo, "Temp:", found_in_temp_struct, "Ignore:", found_in_files_to_ignore, sd_file_name)
                # print("---->Add line to ignore:", sd_file_name, ":", sd_file_size,":", sd_file_creat_date)
@@ -219,34 +224,34 @@ for sd_full_path_name in ( sd_full_path_list ):
                lines_to_add_in_ignore_files.append(line_to_add)
 
             case (False, False, True):  # 1  OK  Found  in ignore
-               report['Found_in_ignore']+=1
+               report_1['Found_in_ignore']+=1
 
             case (False, True, False):   # 2  OK Found in temp struct 
-               report['Found_in_temp_struct']+=1
+               report_1['Found_in_temp_struct']+=1
             
             case (True, False, False):  # 4  OK
                 if resized_in_repo == False:
-                    report['Found_in_repos']+=1     
+                    report_1['Found_in_repos']+=1     
                 else:
-                    report['Found_in_repos_resized']+=1
-                    report['Added_to_ignore_files']+=1
+                    report_2['Found_in_repos_resized']+=1
+                    report_1['Added_to_ignore_files']+=1
                     line_to_add=sd_file_name+ ':'+ str(sd_file_size) +':'+ sd_file_creat_date
                     lines_to_add_in_ignore_files.append(line_to_add)   
             
             case (True, True, False):     # 6  OK 
                 if resized_in_repo == True:  # Found in repo as resized; want to keep a copy of what was found on SD
-                    report['Found_in_repos_resized']+=1
-                    report['Found_in_temp_struct']+=1
+                    report_2['Found_in_repos_resized']+=1
+                    report_1['Found_in_temp_struct']+=1
                 else:                                         # This won't happen as file shouldn't have been copied previously to temp struct
-                    report['Found_in_repos']+=1
-                    report['Found_in_temp_struct']+=1
+                    report_1['Found_in_repos']+=1
+                    report_1['Found_in_temp_struct']+=1
             
             case ( True , False, True ): #  5 OK
-               report['in_repo_and_ignore']+=1    #  found in repo and in ignore... -> Inconsistent 
+               report_2['in_repo_and_ignore']+=1    #  found in repo and in ignore... -> Inconsistent 
                                 
                  
             case  ( True , True, True ): # 7  OK
-                report['Found_in_all']+=1       # Inconsistent. Should never happen...
+                report_2['Found_in_all']+=1       # Inconsistent. Should never happen...
 
 
        # continue  # Not needed but kind of nice for closing the for loop...
@@ -257,6 +262,6 @@ for sd_full_path_name in ( sd_full_path_list ):
 write_lines_to_files_to_ignore(files_to_ignore_path, lines_to_add_in_ignore_files, sd_full_dir, temp_struct_path, repos_to_search_paths)
 
 
-report_on_photos(report, report_order, file_count_in_repo)
+report_on_photos(report_1, report_2, file_count_in_repo)
 
 

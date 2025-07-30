@@ -9,9 +9,8 @@ import re
 import subprocess
 
 from Libraries.handle_files_to_ignore_V1_0 import   read_from_files_to_ignore, description_of_files_to_ignore
-from Libraries.reports_V1_86 import common_report_defs, report_on_photos
+from Libraries.reports_V9_0 import common_report_defs, report_on_photos
 from Libraries.define_dirs_V1_4 import define_dirs
-
 from Libraries.common_general_functions_V9_0 import *
 
 global ignore_resized
@@ -221,24 +220,24 @@ for sd_full_path_name in ( sd_full_path_list ):
             case [False,False]:                   
                 # print ("Not Found       ", sd_full_path_name, sd_file_creat_date, resized)
                 copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
-                report['Added_to_temp_struct']+=1       
+                report_1['Added_to_temp_struct']+=1       
             
             case [True,False]: 
                 # If found in temp struct ( could be resized as possibly the file was rotated and or cropped or modified in some other way...)
                 # print ("Found       ", sd_full_path_name, sd_file_creat_date, resized)
                 
-                report['Found_in_repo']+=1
+                report_1['Found_in_repo']+=1
                 if resized == True:
                     # copy_to_temp_struct( sd_full_path_name, sd_file_creat_date, resized)
                     # report['Added_to_temp_struct_resized']+=1
-                    report['Found_in_repo_resized']+=1
+                    report_2['Found_in_repo_resized']+=1
             
             case [False,True]: 
-                report['Found_in_ignore']+=1 
+                report_1['Found_in_ignore']+=1 
             
             case [True,True]: 
-                report['Found_in_repo']+=1
-                report['Found_in_both']+=1 
+                report_1['Found_in_repo']+=1
+                report_2['Found_in_both']+=1 
                 # print ('In both:', sd_file_name)
             
             case _:
@@ -247,4 +246,4 @@ for sd_full_path_name in ( sd_full_path_list ):
         
         continue  # Not needed but kind of nice for closing the for loop... 
         
-report_on_photos(report, report_order, file_count_in_repo) 
+report_on_photos(report_1, report_2, file_count_in_repo) 
