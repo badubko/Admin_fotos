@@ -1,0 +1,83 @@
+﻿Using html, css and java script, and standard or special libraries, write the code to perform the functionalities described below which will allow to manipulate graphically  the contents of a configuration file named: “./Libraries/define_dirs.py” which contains a series of definitions like shown below:
+
+def define_dirs():
+    get_ctime_from_dir=False
+    ignore_resized=True
+
+    sd_full_dir='/XX/Copias_Fotos_SD_Cards_y_cels/Some_SD_dir'
+    
+    temp_struct_path='/XX/Temp_Structs/Some_temp_dir'
+
+    predefined_repo_base_dir="/samba"
+    repos_to_search_paths= [ 
+                                 "/samba/public-q/Photos/Dir1", 
+                                 "/samba/badubko-q/Photos/Dir0" 
+                                ]
+    files_to_ignore_path = "/samba/public-q/Photos/files_to_ignore.csv"
+
+    return sd_full_dir, repos_to_search_paths,\ 
+               temp_struct_path, files_to_ignore_path,\ 
+               get_ctime_from_dir, ignore_resized
+
+As seen, this config file is a python function which will be imported by some other python programs which will do the useful work.
+
+1. The main page “config_dirs.html” will:
+1.1 Open a file named “./Libraries/define_dirs.py” which should exist. If not, the program should ask the user to manually create it.
+1.2 Present a panel  titled “CONFIGURATOR”
+1.3  Read lines from define_dirs.py, ignoring comment lines preceded by # or some other python type comments, and show the following lines with the corresponding value:
+
+1.3.1 “Get Ctime from Dir” with radio buttons for    False  True, set accordingly to the contents of the original file.
+1.3.2 “Ignore resized” with radio buttons for    False  True, set accordingly to the contents of the original file.
+1.3.3 “SD full dir path” and the corresponding value of  “sd_full_dir” with an  “EDIT”  button for editing the value in a separate panel.
+1.3.4 “Temp structure path” and the corresponding  value of  “temp_struct_path”,  with an “EDIT” button for editing the value in a separate panel.
+1.3.5  “Repos to search paths” with a list of the directories contained in “repos_to_search_paths”, one per line, and an unique  “EDIT”  button for editing all the list in a separate panel.
+1.3.6 “Files to ignore path” with the value of  “files_to_ignore_path” This field is not editable.
+1.3.7 A “SAVE” button that will be green if no changes were made, and become red if any of the parameters were changed  in some other panel ( and consecuently the “changes_made” flag is raised) but not saved from the main panel.
+
+This SAVE button will overwrite the file ./Libraries/define_dirs.py with the new values. It should observe the python syntax, so the new file is a valid python piece of code.
+Before overwriting the original file, it should make a copy named ./Libraries/backup/define_dirs_YYYYMMDD-HHMMSS_back.py
+It should check whether “./Libraries/backup/” exists, and if not, should ask the user to manually create it and retry the save operation.
+
+
+In 1.3.1 and 1.3.2 if the radio is changed, the  “changes_made” flag should be raised and the SAVE button in the main panel should become red untill the “SAVE” button is pressed.
+
+1.3.3 Should open a panel titled “Select SD full dir” which will:
+1.3.3.1  Show the parent directory “..”  allowing to go up in the structure, maybe in the same way as when navigating a file system structure from the browser
+1.3.3.2 Show the list of directories in the same directory as the currently selected, that is:
+/XX/Copias_Fotos_SD_Cards_y_cels/Some_SD_dir1
+/XX/Copias_Fotos_SD_Cards_y_cels/Some_SD_dir2
+/XX/Copias_Fotos_SD_Cards_y_cels/Some_SD_dir3
+/XX/Copias_Fotos_SD_Cards_y_cels/Some_SD_dir4
+Each directory has a radio button to select it. The currently selected directory has the radio button ON.  Selecting a directory will de-select all others. If a change is made, the SAVE button of the main panel should become red when the user returns to it.
+1.3.3.3 A “BACK” and a “SAVE” button. “BACK” will return to the main panel without modifications. The “SAVE” button will return to the main panel, and mark it’s “SAVE” button in red.
+
+
+1.3.4 Should open a panel titled  “Select Temp structure path”  which will
+1.3.4.1 Show the parent directory “..”  allowing to go up in the structure, maybe in the same way as when navigating a file system structure from the browser
+1.3.4.2 Show the list of directories in the same directory as the currently selected, that is:
+/XX/Temp_Structs/Some_temp_dir0
+/XX/Temp_Structs/Some_temp_dir1
+/XX/Temp_Structs/Some_temp_dir2
+/XX/Temp_Structs/Some_temp_dir3
+Each directory has a radio button to select it. The currently selected directory has the radio button ON. Selecting a directory will de-select all others. If a change is made, the SAVE button of the main panel should become red when the user returns to it.
+
+1.3.4.3 A “NEW DIR” button which will:
+
+1.3.4.3.1 Open a panel titled “New Temp Structure Dir”
+1.3.4.3.2 Shows current directory parent path as:
+      if current directory is  “/XX/Temp_Structs/Some_temp_dir0”
+      it will show “/XX/Temp_Structs/” allowing to type a new name
+1.3.4.3.3 A “BACK” and a “CREATE” button.
+“BACK” will return to the previous “Select Temp structure path”panel without modifications. 
+“CREATE” button will create the new directory and return to the previous “Select Temp structure path” panel, adding new newly created directory to the list, with it’s radio button ON, and mark the “SAVE” in the main panel button in red.
+
+1.3.4.4 A “BACK” and a “SAVE” button. “BACK” will return to the main panel without modifications. The “SAVE” button will return to the main panel, and mark it’s “SAVE” button in red
+
+
+1.3.5.1 Should open a panel titled  “Repositories to search paths”
+1.3.5.2 Show a list of the directories contained in “repos_to_search_paths”, one per line, and a “DELETE”  button for editing which will delete the selected directory and refresh the list.
+1.3.5.3 A “ADD NEW DIR” button which will:
+
+1.3.5.3.1 Open a Panel titled “Add a New Repository”
+1.3.5.3.2 Show the parent directory “..”  allowing to go up in the structure, maybe in the same way as when navigating a file system structure from the browser
+1.3.5.3.3 Show the directories contained in “predefined_repo_base_dir" so the user can select any of then and navigate to it or return to the previous level, as when navigating in a browser.
