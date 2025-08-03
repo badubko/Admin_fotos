@@ -1,0 +1,30 @@
+﻿So, you interpreted perfectly my requirements and provided a very adecuate user interface based on my specs. Now, let me give you the big picture of the ultimate purpose of this, so you can recommend me and write the missing code to complete the task of managing the configuration file named: “./Libraries/define_dirs.py”.
+This config file is loaded by two python programs “add_to_temp_struct.py” and “add_to_files_to_ignore.py”
+
+The  functions of this programs are:
+
+add_to_temp_struct.py:  reads the names of all the photos contained in the  “sd_full_dir” directory and checks if each of them already exist in some of the repositories defined in the array “repos_to_search_paths”  or are listed in a file named  “files_to_ignore.csv” 
+If the photo in not present in any of them, it copies it to a temporary structure under a subdirectory named with the YYYYMMDD of the creation date of the photo. If the subdirectory doesn’t exist, it creates it.
+There are some other checks which are irrelevant for this explanation.
+If the photos were taken with a more or less modern  phone, there should be no problem, as the names are in the form of something like IMG_20250715_151901_793.jpg, and there are very slight chances that 2 photos with the same name contain different images.
+
+But one of the main chalenges is  when processing photos taken with older cameras where the names are in the form of DSCF2210.JPG because every time an SD card is erased it starts the naming from DSCF0001. This means that you can encounter in the repositories 2 or more names representing different images taken at different dates. (That means that when dealing with this, you can have sinonims, which was solved and handled by the programs.) To determine if a photo with this name format is present in the repositories, the creation date of both photos (SD and repo) should be obtained from the metadada of the jpg files and compared.
+
+After this process is complete, the user will review the photos in the temporary structure and delete the ones that he doesn’t want (duplicate scenes, defective, out of focus, etc)
+So now we have this temporary structure ordered by dates and cleaned from unwanted photos.
+
+The second step if to run  “add_to_files_to_ignore.py” which reads again the names of all the photos contained in the  “sd_full_dir” directory and checks if each of them already exists in some of the repositories defined in the array “repos_to_search_paths”, is present in the temporary structure  or is listed in the file named  “files_to_ignore.csv”  So this basically determines which photos were deleted from the temporary structure (because they are unwanted) and adds their names to “files_to_ignore.csv”
+
+After this process is complete, the used moves all the subdirectories contained in the temprorary structure and its contents, to the wanted repository, possibly adding meaninfull names to them, like by example: 20250704_4th_of_July_fireworks.
+
+In case the user repeats this process again to check the contents of some old SD card, no photos are going to be copied to the temporary structure (provided that no new photos were added to the SD card) as the “wanted” photos are already present in the repositories and the unwanted ones are listed in “files_to_ignore.csv”
+
+So far, so good… Now the hassle is preparing (editing) the  “define_dirs.py” file with some text editor (we true hackers use vi! Haha!) and referencing and/or creating the needed directories. That’s the reason that I wanted to have some graphical interface to facilitate this annoying task.
+I didn’t pay enough attention to the caracteristics and limitations of js to find beforehand that it’s not so straight forward to accomplish this. 
+
+And here is when I need your advise for choosing the right environment to implement this. 
+Obviously  I don’t want to rewrite the two python programs I already wrote and tested. 
+So what alternatives are there to implement this in some practical, more or less simple and hopefully elegant way, to have some graphical  “configurator” program which should be run before the other 2 programs? 
+Have in mind that my working environment is Linux and the repositories are located in my server. 
+The python programs were not written or tested  on Windows but I belive it can be done with some minor (?) modificationes in the future.
+Please give me the alternatives, evaluate the complexities and enumerate pro and cons, so then I can ask you to write the correponding code for the selected option.
