@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONFIGURATOR</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CONFIGURATOR</h1>
+
+        <div id="error-message" class="error-message" style="display: none;"></div>
+
+        <div class="config-section">
+            <label>Get Ctime from Dir:</label>
+            <div class="radio-group">
+                <input type="radio" id="get_ctime_false" name="get_ctime_from_dir" value="False">
+                <label for="get_ctime_false">False</label>
+                <input type="radio" id="get_ctime_true" name="get_ctime_from_dir" value="True">
+                <label for="get_ctime_true">True</label>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <label>Ignore resized:</label>
+            <div class="radio-group">
+                <input type="radio" id="ignore_resized_false" name="ignore_resized" value="False">
+                <label for="ignore_resized_false">False</label>
+                <input type="radio" id="ignore_resized_true" name="ignore_resized" value="True">
+                <label for="ignore_resized_true">True</label>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <label>SD full dir path:</label>
+            <div class="path-display">
+                <span id="sd_full_dir_value"></span>
+                <button class="edit-btn" data-panel="sd_full_dir_panel">EDIT</button>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <label>Temp structure path:</label>
+            <div class="path-display">
+                <span id="temp_struct_path_value"></span>
+                <button class="edit-btn" data-panel="temp_struct_path_panel">EDIT</button>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <label>Repos to search paths:</label>
+            <ul id="repos_to_search_paths_list" class="path-list"></ul>
+            <button class="edit-btn" data-panel="repos_to_search_paths_panel">EDIT</button>
+        </div>
+
+        <div class="config-section">
+            <label>Files to ignore path:</label>
+            <div class="path-display">
+                <span id="files_to_ignore_path_value" class="non-editable"></span>
+            </div>
+        </div>
+
+        <button id="save-main-btn" class="save-btn green">SAVE</button>
+    </div>
+
+    <div id="sd_full_dir_panel" class="modal">
+        <div class="modal-content">
+            <h2>Select SD full dir</h2>
+            <div class="dir-navigation">
+                <div class="dir-item parent-dir" data-path="..">..</div>
+                <div id="sd_full_dir_list" class="dir-list"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="back-btn">BACK</button>
+                <button class="save-modal-btn" data-target="sd_full_dir">SAVE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="temp_struct_path_panel" class="modal">
+        <div class="modal-content">
+            <h2>Select Temp structure path</h2>
+            <div class="dir-navigation">
+                <div class="dir-item parent-dir" data-path="..">..</div>
+                <div id="temp_struct_path_list" class="dir-list"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="new-dir-btn">NEW DIR</button>
+                <button class="back-btn">BACK</button>
+                <button class="save-modal-btn" data-target="temp_struct_path">SAVE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="new_temp_dir_panel" class="modal">
+        <div class="modal-content">
+            <h2>New Temp Structure Dir</h2>
+            <div class="form-group">
+                <label for="new_temp_dir_path">Create new DIR:</label>
+                <input type="text" id="new_temp_dir_path" class="full-width-input">
+            </div>
+            <div class="modal-actions">
+                <button class="back-btn">BACK</button>
+                <button id="create-new-dir-btn">CREATE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="repos_to_search_paths_panel" class="modal">
+        <div class="modal-content">
+            <h2>Repositories to search paths</h2>
+            <ul id="repos_edit_list" class="path-list-edit"></ul>
+            <div class="modal-actions">
+                <button class="add-new-repo-btn">ADD a NEW Repo</button>
+                <button class="back-btn">BACK</button>
+                <button class="save-modal-btn" data-target="repos_to_search_paths">SAVE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="add_new_repo_panel" class="modal">
+        <div class="modal-content">
+            <h2>Add a New Repository</h2>
+            <div class="dir-navigation">
+                <div class="dir-item parent-dir" data-path="..">..</div>
+                <div id="add_repo_dir_list" class="dir-list"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="back-btn">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
