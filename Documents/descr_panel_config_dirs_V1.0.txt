@@ -80,7 +80,7 @@ If a change is made, the SAVE button of the main panel should become red when th
 
 
 1.3.5.1 Opens a panel titled  “Repositories to search paths”
-1.3.5.2 Shows a list of the directories contained in the “repos_to_search_paths” array, one per line, and a “DELETE”  button for each, which if pressed will delete the selected directory and refresh the list.The last line should should be the directory defined by “predefined_repo_base_dir” Which if clicked should  
+1.3.5.2 Shows a list of the directories contained in the “repos_to_search_paths” array, one per line, and a “DELETE”  button for each, which if pressed will delete the selected directory and refresh the list.The last line should should be the directory defined by “predefined_repo_base_dir” 
 1.3.5.3 A “ADD a NEW Repo” button which will:
 
 1.3.5.3.1 Open a Panel titled “Add a New Repository”
@@ -90,7 +90,8 @@ If the ADD button is pressed, the selected directory will be added to the array 
 Then it closes 1.3.5.3.1 panel and returns to the 1.3.5.1 panel refreshing the list that is shown.
 In case of being duplicated, an error message should be shown.
 If the user clicks on any of the directories shown, it will navigate to it and display “..” and the list of directories it contains(if there is any), as when navigating in a browser.
-1.3.5.3.3 A “BACK” button that will return to 1.3.5.1 with no modifications.
+
+1.3.5.3.4 A “BACK” button that will return to 1.3.5.1 with no modifications.
 
 1.3.5.4 A “BACK” and a “SAVE” buttons. “BACK” will return to the main panel without modifications. The “SAVE” button will return to the main panel refreshing it’s contents, and marking its “SAVE” button in red if changes were made.
 
