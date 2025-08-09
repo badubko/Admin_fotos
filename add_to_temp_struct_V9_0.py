@@ -10,7 +10,7 @@ import subprocess
 
 from Libraries.handle_files_to_ignore_V1_0 import   read_from_files_to_ignore, description_of_files_to_ignore
 from Libraries.reports_V9_0 import common_report_defs, report_on_photos
-from Libraries.define_dirs_V1_4 import define_dirs
+from Libraries.define_dirs import define_dirs
 from Libraries.common_general_functions_V9_0 import *
 
 global ignore_resized
