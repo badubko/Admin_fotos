@@ -75,14 +75,17 @@ def write_config_file(new_config):
     formatted_repos = [f"'{repo}'" for repo in default_repos]
 
     output_lines = []
-    output_lines.append(f"get_ctime_from_dir = {new_config.get('get_ctime_from_dir', False)}")
-    output_lines.append(f"ignore_resized = {new_config.get('ignore_resized', True)}")
-    output_lines.append(f"sd_full_dir = '{new_config.get('sd_full_dir', '')}'")
-    output_lines.append(f"temp_struct_path = '{new_config.get('temp_struct_path', '')}'")
-    output_lines.append(f"repos_to_search_paths = [{', '.join(formatted_repos)}]")
-    output_lines.append(f"files_to_ignore_path = '{new_config.get('files_to_ignore_path', '')}'")
-    output_lines.append(f"predefined_repo_base_dir = '{new_config.get('predefined_repo_base_dir', '')}'")
+    output_lines.append(f"def define_dirs(): ")
+    output_lines.append(f"    get_ctime_from_dir = {new_config.get('get_ctime_from_dir', False)}")
+    output_lines.append(f"    ignore_resized = {new_config.get('ignore_resized', True)}")
+    output_lines.append(f"    sd_full_dir = '{new_config.get('sd_full_dir', '')}'")
+    output_lines.append(f"    temp_struct_path = '{new_config.get('temp_struct_path', '')}'")
+    output_lines.append(f"    repos_to_search_paths = [{', '.join(formatted_repos)}]")
+    output_lines.append(f"    files_to_ignore_path = '{new_config.get('files_to_ignore_path', '')}'")
+    output_lines.append(f"    predefined_repo_base_dir = '{new_config.get('predefined_repo_base_dir', '')}'")
+    output_lines.append(f"    return sd_full_dir, repos_to_search_paths, temp_struct_path, files_to_ignore_path, get_ctime_from_dir, ignore_resized")
 
+    
     config_content = '\n'.join(output_lines)
     
     # Write to file
