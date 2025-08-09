@@ -1,27 +1,3 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-#
-#  app.py
-#  
-#  Copyright 2025 Basilio Dubko <badubko@gmail.com>
-#  
-#  This program is free software; you can redistribute it and/or modify
-#  it under the terms of the GNU General Public License as published by
-#  the Free Software Foundation; either version 2 of the License, or
-#  (at your option) any later version.
-#  
-#  This program is distributed in the hope that it will be useful,
-#  but WITHOUT ANY WARRANTY; without even the implied warranty of
-#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#  GNU General Public License for more details.
-#  
-#  You should have received a copy of the GNU General Public License
-#  along with this program; if not, write to the Free Software
-#  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
-#  MA 02110-1301, USA.
-#  
-#  
-
 import os
 import re
 import shutil
@@ -54,6 +30,8 @@ def get_config_as_string():
             'files_to_ignore_path = "/path/to/files_to_ignore.csv"\n'
             'predefined_repo_base_dir = "/path/to/samba_share"\n'
         )
+        # Ensure the Libraries directory exists before writing
+        os.makedirs(os.path.dirname(CONFIG_FILE_PATH), exist_ok=True)
         with open(CONFIG_FILE_PATH, 'w') as f:
             f.write(initial_content)
         return initial_content
@@ -80,7 +58,9 @@ def parse_config_string(config_str):
                 config[key] = (value_str == 'True')
             elif value_str.startswith('[') and value_str.endswith(']'):
                 # Simple parsing for list of strings
-                config[key] = [item.strip().strip("'\"") for item in value_str[1:-1].split(',')]
+                # Use re.findall to correctly extract strings including those with spaces
+                items = re.findall(r"'(.*?)'|\"(.*?)\"", value_str)
+                config[key] = [item[0] if item[0] else item[1] for item in items]
             elif value_str.startswith('"') or value_str.startswith("'"):
                 config[key] = value_str.strip("'\"")
             else:
@@ -89,13 +69,17 @@ def parse_config_string(config_str):
 
 def write_config_file(new_config):
     """Writes the configuration dictionary back to the file."""
-    # Format the data back into Python syntax
+    # Ensure all expected keys are present to avoid KeyError
+    default_repos = new_config.get('repos_to_search_paths', [])
+    # Ensure paths are consistently formatted for writing
+    formatted_repos = [f"'{repo}'" for repo in default_repos]
+
     output_lines = []
-    output_lines.append(f"get_ctime_from_dir = {new_config.get('get_ctime_from_dir', True)}")
+    output_lines.append(f"get_ctime_from_dir = {new_config.get('get_ctime_from_dir', False)}")
     output_lines.append(f"ignore_resized = {new_config.get('ignore_resized', True)}")
     output_lines.append(f"sd_full_dir = '{new_config.get('sd_full_dir', '')}'")
     output_lines.append(f"temp_struct_path = '{new_config.get('temp_struct_path', '')}'")
-    output_lines.append(f"repos_to_search_paths = {new_config.get('repos_to_search_paths', [])}")
+    output_lines.append(f"repos_to_search_paths = [{', '.join(formatted_repos)}]")
     output_lines.append(f"files_to_ignore_path = '{new_config.get('files_to_ignore_path', '')}'")
     output_lines.append(f"predefined_repo_base_dir = '{new_config.get('predefined_repo_base_dir', '')}'")
 
@@ -114,8 +98,13 @@ def backup_config_file():
     backup_filename = f"define_dirs_{timestamp}_back.py"
     backup_path = os.path.join(BACKUP_DIR_PATH, backup_filename)
     
-    shutil.copy(CONFIG_FILE_PATH, backup_path)
-    return backup_path
+    # Ensure config file exists before trying to copy
+    if os.path.exists(CONFIG_FILE_PATH):
+        shutil.copy(CONFIG_FILE_PATH, backup_path)
+        return backup_path
+    else:
+        # If config file doesn't exist, nothing to back up, but we'll try to create it on read.
+        return None
 
 # --- Flask Routes ---
 @app.route('/')
@@ -136,11 +125,6 @@ def get_config():
         return jsonify({"message": "Could not read or create config file."}), 500
     
     config = parse_config_string(config_str)
-    
-    # As the description mentions, the path to the files to ignore is not editable
-    # We will get its path from the config file but will not expose a way to edit it
-    # We can fetch the value from the config file and send it as-is
-    
     return jsonify(config), 200
 
 @app.route('/api/save_config', methods=['POST'])
@@ -151,9 +135,11 @@ def save_config():
         return jsonify({"message": "Invalid JSON payload"}), 400
         
     try:
-        backup_path = backup_config_file()
+        backup_path = backup_config_file() # This handles if original doesn't exist
         write_config_file(new_config)
-        return jsonify({"message": f"Configuration saved successfully. Backup created at {backup_path}"}), 200
+        
+        backup_message = f". Backup created at {backup_path}" if backup_path else ""
+        return jsonify({"message": f"Configuration saved successfully{backup_message}"}), 200
     except Exception as e:
         app.logger.error(f"Error saving config file: {e}")
         return jsonify({"message": f"Failed to save configuration: {e}"}), 500
@@ -163,14 +149,15 @@ def list_dirs():
     """API endpoint to list subdirectories of a given path."""
     target_path = request.args.get('path', '/')
 
-    # Basic path sanitization
+    # Basic path sanitization - ensure it's absolute
+    # If the path is relative, make it absolute from the current working directory of app.py
     if not os.path.isabs(target_path):
-        return jsonify({"message": "Path must be absolute."}), 400
-        
+        target_path = os.path.abspath(target_path)
+    
     try:
         # Check if the path exists and is a directory
         if not os.path.isdir(target_path):
-            return jsonify({"message": "Path does not exist or is not a directory."}), 404
+            return jsonify({"message": f"Path '{target_path}' does not exist or is not a directory."}), 404
         
         # List all directories in the target path
         directories = [d for d in os.listdir(target_path) if os.path.isdir(os.path.join(target_path, d))]
@@ -192,6 +179,10 @@ def create_dir():
     if not new_dir_path:
         return jsonify({"message": "Path is required"}), 400
         
+    # Sanitize path to ensure it's absolute or relative to a controlled base
+    if not os.path.isabs(new_dir_path):
+        new_dir_path = os.path.abspath(new_dir_path) # Convert to absolute path
+
     try:
         os.makedirs(new_dir_path, exist_ok=True)
         return jsonify({"message": f"Directory '{new_dir_path}' created successfully"}), 200
@@ -201,8 +192,7 @@ def create_dir():
 
 if __name__ == '__main__':
     # Ensure the Libraries directory exists
-    if not os.path.exists('Libraries'):
-        os.makedirs('Libraries')
+    os.makedirs(os.path.dirname(CONFIG_FILE_PATH), exist_ok=True)
     
     # Run the application
     app.run(debug=True)

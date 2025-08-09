@@ -1,20 +1,28 @@
-﻿Repos to search paths:
+﻿1.3.1. Get Ctime from Dir: should have the radio buttons to its right (and not below).
+1.3.2 Ignore resized: should have the radio buttons to its right (and not below).
 
-1.3.5  Label “Repos to search paths” and below a list of the directories contained in “repos_to_search_paths”, one per line, and an unique  “EDIT”  button for editing all the list in a separate panel. ADDITION: It should  allow the list to be srcollable.
-1.3.5.1 Opens a panel titled  “Repositories to search paths”
-1.3.5.2 Shows a list of the directories contained in the “repos_to_search_paths” array, one per line, and a “DELETE”  button for each, which if pressed will delete the selected directory and refresh the list. ADDITION: this list should be scrollable.
+MODIFICATIONS TO 1.3.5 Repos to search paths and all its' sub-panels
+
+1.3.5  Shows a Label “Repos to search paths” and below a list of the directories contained in “repos_to_search_paths”, one per line, and an unique  “EDIT”  button for editing all the list in a separate panel. 
+ADDITION: It should  allow the list to be srcollable.
+
+1.3.5.1 The EDIT button Opens a panel titled  “Repositories to search paths”
+1.3.5.2 Shows a list of the directories contained in the “repos_to_search_paths” array, one per line, and a “DELETE”  button for each, which if pressed will delete the selected directory and refresh the list. 
+ADDITION: this list should be scrollable.
+ADDITION: the panel should be movable.
 
 
 1.3.5.3 A “ADD a NEW Repo” button which will:
 
-1.3.5.3.1 Open a Panel titled “Add a New Repository” CORRECTION: this panel should be movable.
-
+1.3.5.3.1 Open a Panel titled “Add a New Repository” 
+ADDITION: this panel should be movable.
 
 
 1.3.5.3.2 Shows the parent directory “..”  allowing to go up one level in the structure related to the directory contained in “predefined_repo_base_dir". (In the same way as when navigating a file system structure from the browser)
-CORRECTION: It actually shows “..” but when selected does nothing, so, delete it.
+CORRECTION: It actually shows “..” but when selected does nothing, so, delete the redundant ".." line.
 
-1.3.5.3.3 Shows the directories contained in “predefined_repo_base_dir" each with an “ADD” button so the user can select the directory. COMMENT: it correctly shows “..” as one of the directories, and when clicked, it goes one level up as expected.
+1.3.5.3.3 Shows the directories contained in “predefined_repo_base_dir" each with an “ADD” button so the user can select the directory. 
+COMMENT: it correctly shows “..” as one of the directories, and when clicked, it goes one level up as expected.
 If the ADD button is pressed, the selected directory will be added to the array repos_to_search_paths, only if it’s not duplicated. 
 CORRECTION: if it’s duplicated, the message “Repository already exists in the list” should be shown at the bottom of the “Add a new repository” panel and not in the main panel.
 ADDITION: a check should me made that the added directory doesn’t contain any of the directories  listed in “Repositories to search paths” nor it should contain  “sd_full_dir” nor  “temp_struct_path” If this occurs, 
