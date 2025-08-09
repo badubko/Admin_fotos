@@ -1,0 +1,33 @@
+﻿How to decide if two photos which have the same name are the same picture.
+If using some old cameras, the photos are named something like DSCN0000.jpg to DSCN9999.jpg
+Each time the SD card is initialized the naming is reset to start from DSCN0000.jpg
+So, in my repository I have severar
+
+When ordering my repositories, one of the main chalenges that arises is when processing photos taken with older cameras, where the names are in the form of something like DSCF2210.JPG. The problem is that every time an SD card is erased it starts the naming from DSCF0000. 
+This means that you can encounter in the repositories 2 or more names representing different images taken at different dates. 
+So, in my repository I have several occurrences of the same name that in reality are diferent photos.
+
+I solved this problem with a python function that calls exiftool  to obtain the creation date from the metadata of each of the jpg files, and comparing them.
+
+This is done by getting the “DateTimeOriginal”  field from the metadata of each picture and it looks like this:
+creation_date = subprocess.check_output(
+            ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$DateTimeOriginal', full_path_name] ).decode().strip()
+
+
+One of the problems is that exiftool is a perl program and is way too slow, which is rather annoying when dealing with some important amount of photos to compare against the repositories. 
+A use case it when trying to validate is the contents of some old SD card to find out if the photos are already in the repositories or not.
+
+Even that the method described above seems to be good enough,the question is: is there a way to improve this?
+
+It occured to me that it could be:
+
+1- Writing a python function to get the  “DateTimeOriginal” direcly from the jpg file and not relying on exiftool
+
+OR
+
+2- Using some kind of AI libraries/resources to compare the content of the files to determine is it’s the same photo or not, maybe even in the case that it was rotated and/or croped… 
+In this particular case, I wonder if running this locally it will perform efficiently on my server with an  AMD 8600G CPU, no GPU, and 64GB of RAM.
+ 
+So, I’d like you to analyze this and make me some suggestions, explaining pro and cons.
+
+
