@@ -1,10 +1,17 @@
 #! /usr/bin/python3.12
+"""
+    A esta funcion le agregamos una mejora para obtener las fechas de creacion
+    para los tipos jpg evitando el exiftool y mejorando la performance. (?)
+"""
 import shutil
 import os
 import re
-import datetime
 import subprocess
 from pathlib import Path
+
+from PIL import Image
+from PIL.ExifTags import TAGS
+from datetime import datetime
 
 def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
        
@@ -39,53 +46,102 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
     # 3gp | avi | mov | qt | mpg| mpeg4| mp4 | wav | wmv | divx | mjpeg
     
     
-    allowed_extensions= [ '.jpg', 'mov', '.mp4', '.jpeg', '.3gpp' ]
+    allowed_extensions_only_for_pil= [ '.jpg',  '.jpeg'  ]
+    
+    allowed_extensions= [ '.jpg', '.mov', '.mp4', '.jpeg', '.3gpp' , '.avi'  ]
     
     extension= Path(full_path_name).suffix.lower()
     
     if extension not in allowed_extensions:
-        reject_file='False'
+        reject_file='False'  # File is NOT rejected but no date could be determined from metadada
+                                        # Only files with len=0 are rejected... But this is performed by other function
         creation_date = '1000-01-01'
+        print ("Tomo la fecha de aca ", extension)
         return creation_date, reject_file
     
+    #---------------------------------------------------------------------------------------------------------------    
     # If get_ctime_from_dir== True -> get time from directory
     if get_ctime_from_dir == True:
     # Get the creation time of the file in seconds since the epoch
         creation_time = os.path.getmtime(full_path_name)
     
     # Convert the creation time to a datetime object
-        creation_date = datetime.datetime.fromtimestamp(creation_time)
+        creation_date = datetime.fromtimestamp(creation_time)
     
     # Format the datetime object as 'YYYY-mm-dd'
         creation_date = creation_date.strftime('%Y-%m-%d')
         reject_file='False'
         return creation_date, reject_file
+    #---------------------------------------------------------------------------------------------------------------        
+    
+    reject_file='False'
+    date_tags = ['DateTime' ]
+    try:
+        with Image.open(full_path_name) as img:
+            exif_data = img.getexif()
+            if exif_data:
+                for tag, value in exif_data.items():
+                    tag_name = TAGS.get(tag, tag)
+                    if tag_name in date_tags:
+                        try:
+                            # The date is usually in 'YYYY:MM:DD HH:MM:SS' format
+                            dt = datetime.strptime(value, '%Y:%m:%d %H:%M:%S')
+                            return dt.strftime('%Y-%m-%d') , reject_file
+                        except ValueError:
+                            # Handle cases where the date format might be different
+                            continue
+    except Exception as e:
+        print(f"Error reading EXIF for {full_path_name}: {e}")
+        try:
+            creation_date = subprocess.check_output(
+                ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$DateTimeOriginal', full_path_name]
+            ).decode().strip()
+            if creation_date:
+                return creation_date, reject_file
+        except subprocess.CalledProcessError:
+                 reject_file='True'
+    
+            # Try getting modify date using exiftool
+        try:
+                creation_date = subprocess.check_output(
+                    ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$FileModifyDate', full_path_name]
+                ).decode().strip()
+                if creation_date:
+                    return creation_date
+        except subprocess.CalledProcessError:
+                 reject_file='True'
+         
         
         
-    # Try getting creation date using exiftool
-    reject_file=False
-    try:
-        creation_date = subprocess.check_output(
-            ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$DateTimeOriginal', full_path_name]
-        ).decode().strip()
-        if creation_date:
-            return creation_date, reject_file
-    except subprocess.CalledProcessError:
-        reject_file='True'
+        
+        
+    return None, reject_file
+        
+        
+    # # Try getting creation date using exiftool
+    # reject_file=False
+    # try:
+        # creation_date = subprocess.check_output(
+            # ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$DateTimeOriginal', full_path_name]
+        # ).decode().strip()
+        # if creation_date:
+            # return creation_date, reject_file
+    # except subprocess.CalledProcessError:
+        # reject_file='True'
 
-    # Try getting modify date using exiftool
-    try:
-        creation_date = subprocess.check_output(
-            ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$FileModifyDate', full_path_name]
-        ).decode().strip()
-        if creation_date:
-            return creation_date, reject_file
-    except subprocess.CalledProcessError:
-         reject_file='True'
+    # # Try getting modify date using exiftool
+    # try:
+        # creation_date = subprocess.check_output(
+            # ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$FileModifyDate', full_path_name]
+        # ).decode().strip()
+        # if creation_date:
+            # return creation_date, reject_file
+    # except subprocess.CalledProcessError:
+         # reject_file='True'
 
-    # If both exiftool commands fail, return 
-    creation_date = '1000-01-01'
-    return creation_date, reject_file
+    # # If both exiftool commands fail, return 
+    # creation_date = '1000-01-01'
+    # return creation_date, reject_file
 #---------------------------------------------------------------------------------------------------------------    
 def get_file_size(full_path_name):
     # Check if the file exists
