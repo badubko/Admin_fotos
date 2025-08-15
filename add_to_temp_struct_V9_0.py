@@ -200,7 +200,7 @@ for sd_full_path_name in ( sd_full_path_list ):
         
         # print ('in 1: ', sd_full_path_name , sd_file_creat_date, reject_file,"\n")   
         
-        if reject_file== 'True':
+        if reject_file== True:
             report_1['Rejected_count']+=1
             continue
         
