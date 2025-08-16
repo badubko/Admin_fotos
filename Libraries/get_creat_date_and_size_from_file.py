@@ -13,7 +13,7 @@ from PIL import Image
 from PIL.ExifTags import TAGS
 from datetime import datetime
 
-def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
+def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False , debug_flag= True ) :
        
     reject_file=False
     if get_ctime_from_dir == True:
@@ -47,7 +47,7 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
             if match: # Check if the date makes sense, ie, month is 1 to 12
                 year, month, day = match.groups()
                 if not (1 <= int(month) <= 12 and 1 <= int(day) <= 31):
-                    print ('No valid date in file name found')
+                    if debug_flag : print ('No valid date in file name found')
                     continue  # Skip invalid matches and try to get a valid date from the file itself
                 
  
@@ -73,7 +73,7 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
                      # File is NOT rejected but no date could be determined from metadada
                      # Only files with len=0 are rejected... But this is performed by other function
             creation_date = '1000-01-01'
-            print ("Tomo la fecha de aca ", extension)
+            if debug_flag : print ("Got the default date here ", extension)
             return creation_date, reject_file
         
         #---------------------------------------------------------------------------------------------------------------    
@@ -93,13 +93,13 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
                                 try:
                                     # The date is usually in 'YYYY:MM:DD HH:MM:SS' format
                                     dt = datetime.strptime(value, '%Y:%m:%d %H:%M:%S')
-                                    print ('Date from Pil', dt.strftime('%Y-%m-%d') )
+                                    if debug_flag : print ('Date from Pil', dt.strftime('%Y-%m-%d') )
                                     return dt.strftime('%Y-%m-%d') , reject_file
                                 except ValueError:
                                     # Handle cases where the date format might be different
                                     continue
                     else:
-                        print ('No date found with PIL')                
+                        if debug_flag: print ('No date found with PIL')                
             except Exception as e:
                 print(f"Error reading EXIF for {full_path_name}: {e}")
         
@@ -110,7 +110,7 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
             if creation_date:
                 return creation_date, reject_file
             else:
-                print('No date found using DateTimeOriginal')    
+                if debug_flag : print('No date found using DateTimeOriginal')    
         except subprocess.CalledProcessError:
                  reject_file= True
     
@@ -129,32 +129,7 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
             
         creation_date = '1000-01-01'    
         return creation_date, reject_file
-        
-        
-    # # Try getting creation date using exiftool
-    # reject_file=False
-    # try:
-        # creation_date = subprocess.check_output(
-            # ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$DateTimeOriginal', full_path_name]
-        # ).decode().strip()
-        # if creation_date:
-            # return creation_date, reject_file
-    # except subprocess.CalledProcessError:
-        # reject_file='True'
 
-    # # Try getting modify date using exiftool
-    # try:
-        # creation_date = subprocess.check_output(
-            # ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$FileModifyDate', full_path_name]
-        # ).decode().strip()
-        # if creation_date:
-            # return creation_date, reject_file
-    # except subprocess.CalledProcessError:
-         # reject_file='True'
-
-    # # If both exiftool commands fail, return 
-    # creation_date = '1000-01-01'
-    # return creation_date, reject_file
 #---------------------------------------------------------------------------------------------------------------    
 def get_file_size(full_path_name):
     # Check if the file exists
