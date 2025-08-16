@@ -124,9 +124,7 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False , deb
         except subprocess.CalledProcessError:
                  reject_file= True
              
-            
-            
-            
+
         creation_date = '1000-01-01'    
         return creation_date, reject_file
 
