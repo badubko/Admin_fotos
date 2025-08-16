@@ -65,7 +65,7 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False ):
         
         allowed_extensions_only_for_pil= [ '.jpg',  '.jpeg'  ]
         
-        allowed_extensions= [ '.jpg', '.mov', '.mp4', '.jpeg', '.3gpp' , '.avi'  ]
+        allowed_extensions= [ '.jpg', '.mov', '.mp4', '.jpeg', '.3gpp' , '.avi' , '.pdf' ]
         
         extension= Path(full_path_name).suffix.lower()
         
