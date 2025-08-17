@@ -26,11 +26,11 @@ def get_config_as_string():
             '# This is a sample configuration file.\n'
             'get_ctime_from_dir = False\n'
             'ignore_resized = True\n'
-            'sd_full_dir = "/path/to/SD_card"\n'
-            'temp_struct_path = "/path/to/temp_struct"\n'
-            'repos_to_search_paths = ["/path/to/repo1", "/path/to/repo2"]\n'
-            'files_to_ignore_path = "/path/to/files_to_ignore.csv"\n'
-            'predefined_repo_base_dir = "/path/to/samba_share"\n'
+            'sd_full_dir = "/samba/public-q/Copias_Fotos_SD_Cards_y_cels"\n'
+            'temp_struct_path = "/samba/public-q/Temp_Structs"\n'
+            'repos_to_search_paths = ["/samba/public-q/Photos/Dir1", "/samba/badubko-q/Photos/Dir0"]\n'
+            'files_to_ignore_path = "/samba/public-q/Photos/Test_New/20240919_files_to_ignore_clean.csv"\n'
+            'predefined_repo_base_dir = "/samba"\n'
         )
         # Ensure the Libraries directory exists before writing
         os.makedirs(os.path.dirname(CONFIG_FILE_PATH), exist_ok=True)
