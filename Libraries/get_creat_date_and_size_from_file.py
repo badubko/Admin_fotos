@@ -13,7 +13,7 @@ from PIL import Image
 from PIL.ExifTags import TAGS
 from datetime import datetime
 
-def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False , debug_flag= True ) :
+def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False , debug_flag= False ) :
        
     reject_file=False
     if get_ctime_from_dir == True:
@@ -63,7 +63,8 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False , deb
         # 3gp | avi | mov | qt | mpg| mpeg4| mp4 | wav | wmv | divx | mjpeg
         
         
-        allowed_extensions_only_for_pil= [ '.jpg',  '.jpeg'  ]
+        # allowed_extensions_only_for_pil= [ '.jpg',  '.jpeg'  ]
+        allowed_extensions_only_for_pil= [ '.xxx',  '.yyy'  ]
         
         allowed_extensions= [ '.jpg', '.mov', '.mp4', '.jpeg', '.3gpp' , '.avi' , '.pdf' ]
         
@@ -155,7 +156,7 @@ if __name__ == '__main__':
     # 3rd parameter ommited as it will take the default in the function definition
     
     print('Test with various methods ')
-    creation_date, reject= get_date_from_file(full_path_name, file_name)
+    creation_date, reject= get_date_from_file(full_path_name, file_name, False, True)
     file_size=get_file_size(full_path_name)
     
 
@@ -163,5 +164,5 @@ if __name__ == '__main__':
     
        
     print('Test from dir')
-    creation_date, reject= get_date_from_file(full_path_name, file_name, True)
+    creation_date, reject= get_date_from_file(full_path_name, file_name, True,True)
     print (full_path_name,creation_date, "Reject: ", reject)
