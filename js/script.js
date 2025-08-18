@@ -459,23 +459,34 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // ############ MODIFIED SECTION ############
     document.querySelectorAll('.edit-btn').forEach(button => {
         button.addEventListener('click', (e) => {
             const panelId = e.target.dataset.panel;
-            let initialPath = '/'; // Default start path
             
             if (panelId === 'sd_full_dir_panel') {
-                initialPath = config.sd_full_dir || '/';
-                loadDirectoryContent(initialPath, document.getElementById('sd_full_dir_list'), 'radio', initialPath, '', panelId);
+                const currentConfigPath = config.sd_full_dir || '/';
+                // The directory to list is the parent of the current path
+                const pathToList = os.path.dirname(currentConfigPath);
+                // The directory to pre-select is the actual current path
+                const valueToSelect = currentConfigPath;
+                loadDirectoryContent(pathToList, document.getElementById('sd_full_dir_list'), 'radio', valueToSelect, '', panelId);
+
             } else if (panelId === 'temp_struct_path_panel') {
-                initialPath = config.temp_struct_path || '/';
-                loadDirectoryContent(initialPath, document.getElementById('temp_struct_path_list'), 'radio', initialPath, '', panelId);
+                const currentConfigPath = config.temp_struct_path || '/';
+                // The directory to list is the parent of the current path
+                const pathToList = os.path.dirname(currentConfigPath);
+                // The directory to pre-select is the actual current path
+                const valueToSelect = currentConfigPath;
+                loadDirectoryContent(pathToList, document.getElementById('temp_struct_path_list'), 'radio', valueToSelect, '', panelId);
+
             } else if (panelId === 'repos_to_search_paths_panel') {
                 renderReposEditList();
             }
             openModal(panelId);
         });
     });
+    // ############ END OF MODIFIED SECTION ############
 
     document.querySelectorAll('.modal .back-btn').forEach(button => {
         button.addEventListener('click', (e) => {
