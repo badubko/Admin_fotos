@@ -105,6 +105,7 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False , deb
                 print(f"Error reading EXIF for {full_path_name}: {e}")
         
         try:
+            # Try this /usr/bin/exiftool -CreateDate 
             creation_date = subprocess.check_output(
                 ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$DateTimeOriginal', full_path_name]
             ).decode().strip()
