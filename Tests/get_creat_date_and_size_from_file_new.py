@@ -149,10 +149,13 @@ if __name__ == '__main__':
 
  
     if len(sys.argv) < 2:
-        print ("Provide a full path to an image as an argument")
+        print ("Provide a full path to a test directory as an argument")
         quit()
-    full_path_name=sys.argv[1]
-    file_name=os.path.basename( full_path_name)
+    # full_path_name=sys.argv[1]
+    # file_name=os.path.basename( full_path_name)
+    
+    test_dir_path_name=sys.argv[1]
+    
     
     # 3rd parameter ommited as it will take the default in the function definition
     
