@@ -8,12 +8,14 @@ import os
 import re
 import subprocess
 from pathlib import Path
-
-from PIL import Image
-from PIL.ExifTags import TAGS
 from datetime import datetime
 
-def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False , debug_flag= False ) :
+import exiftool
+# from PIL import Image
+# from PIL.ExifTags import TAGS
+
+
+def get_date_from_file(full_path_name, file_name, et, get_ctime_from_dir=False , debug_flag= False ) :
        
     reject_file=False
     if get_ctime_from_dir == True:
@@ -47,7 +49,7 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False , deb
             if match: # Check if the date makes sense, ie, month is 1 to 12
                 year, month, day = match.groups()
                 if not (1 <= int(month) <= 12 and 1 <= int(day) <= 31):
-                    if debug_flag : print ('No valid date in file name found')
+                    if debug_flag : print ('No valid date in file name found: ' , file_name)
                     continue  # Skip invalid matches and try to get a valid date from the file itself
                 
  
@@ -74,62 +76,84 @@ def get_date_from_file(full_path_name, file_name, get_ctime_from_dir=False , deb
                      # File is NOT rejected but no date could be determined from metadada
                      # Only files with len=0 are rejected... But this is performed by other function
             creation_date = '1000-01-01'
-            if debug_flag : print ("Got the default date here ", extension)
+            if debug_flag : print ("Ext not allowed: Got the default date", extension)
             return creation_date, reject_file
         
         #---------------------------------------------------------------------------------------------------------------    
         # If get_ctime_from_dir== True -> get time from directory
     
         #---------------------------------------------------------------------------------------------------------------        
-        if extension in allowed_extensions_only_for_pil:
-            
-            date_tags = ['DateTime' ]
-            try:
-                with Image.open(full_path_name) as img:
-                    exif_data = img.getexif()
-                    if exif_data:
-                        for tag, value in exif_data.items():
-                            tag_name = TAGS.get(tag, tag)
-                            if tag_name in date_tags:
-                                try:
-                                    # The date is usually in 'YYYY:MM:DD HH:MM:SS' format
-                                    dt = datetime.strptime(value, '%Y:%m:%d %H:%M:%S')
-                                    if debug_flag : print ('Date from Pil', dt.strftime('%Y-%m-%d') )
-                                    return dt.strftime('%Y-%m-%d') , reject_file
-                                except ValueError:
-                                    # Handle cases where the date format might be different
-                                    continue
-                    else:
-                        if debug_flag: print ('No date found with PIL')                
-            except Exception as e:
-                print(f"Error reading EXIF for {full_path_name}: {e}")
+
+        try:
+            # We no longer need the 'with' statement here
+            metadata = et.get_metadata(full_path_name)[0] # get_metadata returns a list
+            creation_date =  metadata.get("EXIF:DateTimeOriginal", "Date Not Found")
+            return metadata.get("EXIF:DateTimeOriginal", "Date Not Found"), reject_file
+        except Exception as e:
+            # Handle cases where the file might be missing or the tag doesn't exist
+            if debug_flag:  print(f"Error processing {full_path_name}: {e}", file=sys.stderr)
+            creation_date = '1000-01-01'  
+            reject_file= True
+            return creation_date, reject_file
+
+
+
         
-        try:
-            # Try this /usr/bin/exiftool -CreateDate 
-            creation_date = subprocess.check_output(
-                ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$DateTimeOriginal', full_path_name]
-            ).decode().strip()
-            if creation_date:
-                return creation_date, reject_file
-            else:
-                if debug_flag : print('No date found using DateTimeOriginal')    
-        except subprocess.CalledProcessError:
-                 reject_file= True
+        # try:
+            # # Try this /usr/bin/exiftool -CreateDate 
+            # creation_date = subprocess.check_output(
+                # ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$DateTimeOriginal', full_path_name]
+            # ).decode().strip()
+            # if creation_date:
+                # return creation_date, reject_file
+            # else:
+                # if debug_flag : print('No date found using DateTimeOriginal')    
+        # except subprocess.CalledProcessError:
+                 # reject_file= True
     
-            # Try getting modify date using exiftool
-        try:
-                creation_date = subprocess.check_output(
-                    ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$FileModifyDate', full_path_name]
-                ).decode().strip()
-                if creation_date:
-                    return creation_date, reject_file
-        except subprocess.CalledProcessError:
-                 reject_file= True
+            # # Try getting modify date using exiftool
+        # try:
+                # creation_date = subprocess.check_output(
+                    # ['/usr/bin/exiftool', '-q', '-q', '-d', '%Y-%m-%d', '-p', '$FileModifyDate', full_path_name]
+                # ).decode().strip()
+                # if creation_date:
+                    # return creation_date, reject_file
+        # except subprocess.CalledProcessError:
+                 # reject_file= True
              
 
-        creation_date = '1000-01-01'    
-        return creation_date, reject_file
+        # creation_date = '1000-01-01'    
+        # return creation_date, reject_file
+#---------------------------------------------------------------------------------------------------------------  
 
+def get_file_list_from_multiple_repos(repo_list):
+    
+    file_list = []
+    file_count_in_repo=dict()
+    
+    for each_dir in repo_list:
+        file_list_of_repo=list_files(each_dir) 
+        file_count_in_repo[each_dir]=len(file_list_of_repo)
+        file_list=file_list + file_list_of_repo
+    
+    return file_list, file_count_in_repo
+    
+#---------------------------------------------------------------------------------------------------------------     
+def list_files(directory='.'):
+    file_list = []
+    
+    # check_if_dir_exists (directory)
+  
+    if not os.listdir(directory):
+            print( directory, ":  This directory exists but is empty. Returning a dummy place holder")
+            file_list.append (directory + '/dummy_place_holder.dum')
+            return file_list
+
+    for root, dirs, files in os.walk(directory):
+        for each_file in files:
+            file_list.append(os.path.join(root, each_file))
+    
+    return file_list    
 #---------------------------------------------------------------------------------------------------------------    
 def get_file_size(full_path_name):
     # Check if the file exists
@@ -145,28 +169,44 @@ def get_file_size(full_path_name):
 # Here comes the main... only to test this functions
 #---------------------------------------------------------------------------------------------------------------
 if __name__ == '__main__':
+    
     import sys
+    import os
+    from pathlib import Path
 
- 
+    
     if len(sys.argv) < 2:
         print ("Provide a full path to a test directory as an argument")
         quit()
-    # full_path_name=sys.argv[1]
-    # file_name=os.path.basename( full_path_name)
+
+    debug_flag = False
+    repo_list=[]
     
     test_dir_path_name=sys.argv[1]
     
-    
+    # print (test_dir_path_name)
+
+    repo_list.append(test_dir_path_name)
     # 3rd parameter ommited as it will take the default in the function definition
     
-    print('Test with various methods ')
-    creation_date, reject= get_date_from_file(full_path_name, file_name, False, True)
-    file_size=get_file_size(full_path_name)
-    
+    file_list, count = get_file_list_from_multiple_repos( repo_list)
+    print ( len(file_list), count )
 
-    print (full_path_name,creation_date, file_size,"Reject: ",reject)
     
+    # print('Test with various methods ')
+
+    with exiftool.ExifToolHelper() as et:
+        for sd_full_path_name in file_list:
+    
+            sd_file_name=os.path.basename( sd_full_path_name)
+            
+            creation_date, reject= get_date_from_file(sd_full_path_name, sd_file_name, et , get_ctime_from_dir=False , debug_flag= debug_flag)
+            
+            file_size=get_file_size(sd_full_path_name)
+            
+            if debug_flag : print (sd_full_path_name,creation_date, file_size,"Reject: ",reject)
+        
        
-    print('Test from dir')
-    creation_date, reject= get_date_from_file(full_path_name, file_name, True,True)
-    print (full_path_name,creation_date, "Reject: ", reject)
+    # print('Test from dir')
+    # creation_date, reject= get_date_from_file(full_path_name, file_name, True,True)
+    # print (full_path_name,creation_date, "Reject: ", reject)
