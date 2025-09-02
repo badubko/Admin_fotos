@@ -2,6 +2,7 @@
 """
     A esta funcion le agregamos una mejora para obtener las fechas de creacion
     para los tipos jpg evitando el exiftool y mejorando la performance. (?)
+    Linea en blanco
 """
 import shutil
 import os
